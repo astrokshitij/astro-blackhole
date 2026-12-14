@@ -14,13 +14,13 @@ import { siteUrl } from "@/lib/site-url";
 export const metadata: Metadata = {
   title: "About",
   description:
-    "Kshitij Pandey: MSc in astrophysics and cosmology, TEDx speaker, science communicator, and the person behind Astro Kshitij.",
+    "Kshitij Pandey: MSc Physics with a focus on astrophysics and cosmology, TEDx speaker, science communicator, and the person behind Astro Kshitij.",
   alternates: { canonical: "/about", types: FEED_ALTERNATE },
   ...socialMeta({
     path: "/about",
     title: "About Kshitij Pandey",
     description:
-      "MSc in astrophysics and cosmology, TEDx speaker, science communicator, and the person behind Astro Kshitij.",
+      "MSc Physics with a focus on astrophysics and cosmology, TEDx speaker, science communicator, and the person behind Astro Kshitij.",
   }),
 };
 
@@ -67,7 +67,7 @@ const STORY_PHOTOS: StoryPhoto[] = [
     id: "research-degree",
     src: "/images/story/msc-degree.jpg",
     alt: "Kshitij with his M.Sc. Physics degree, Charusat University",
-    caption: "M.Sc. Physics. Charusat, 2024.",
+    caption: "M.Sc. Physics. Charusat, 2023.",
     aspect: "3/4",
     position: "center 20%",
   },
@@ -335,16 +335,8 @@ export default function AboutPage() {
                   where my interests could take me.
                 </p>
                 <p className="mt-5 text-base leading-[1.8] text-white/80 sm:text-[17px]">
-                  Today, I work in{" "}
-                  <strong className="font-bold text-white">
-                    marketing automation and strategy
-                  </strong>
-                  , increasingly at the intersection of{" "}
-                  <strong className="font-bold text-white">
-                    AI, data and marketing
-                  </strong>
-                  , helping companies make better decisions and build stronger
-                  inbound and outbound growth systems.
+                  Today I run lifecycle growth at BookMyForex and build AI
+                  products, like BookMyForex Assist and Next Orbit.
                 </p>
                 <p className="mt-5 text-base leading-[1.8] text-white/80 sm:text-[17px]">
                   On paper, Physics &rarr; astrophysics research &rarr; science
