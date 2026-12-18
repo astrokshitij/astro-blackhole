@@ -3,6 +3,7 @@ import { Lato } from "next/font/google";
 import { GeistMono } from "geist/font/mono";
 import "./globals.css";
 import "./editorial.css";
+import "./cinema.css";
 import { SiteHeader } from "@/components/site/site-header";
 import { SiteFooter } from "@/components/site/site-footer";
 import { ScrollMotion } from "@/components/site/scroll-motion";

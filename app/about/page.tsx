@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { socialMeta, FEED_ALTERNATE } from "@/lib/seo";
-import { PageHero } from "@/components/site/page-hero";
+import { Cinema } from "@/components/site/cinema";
 import { NextPage, Section } from "@/components/site/ui";
 import { SocialLinks } from "@/components/site/social-links";
 import { RevealPhoto } from "@/components/site/reveal-photo";
@@ -136,12 +136,8 @@ export default function AboutPage() {
           __html: JSON.stringify(profilePageJsonLd).replace(/</g, "\\u003c"),
         }}
       />
-      <PageHero
-        eyebrow="01 / About"
-        title="Hi, I'm Kshitij."
-        offset={{ x: 0.38, y: 0.12 }}
-        plainCase
-      />
+      <Cinema page="About" />
+      <div id="details" />
 
       <Section>
         <ul className="credential-summary" aria-label="Background at a glance">

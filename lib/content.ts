@@ -322,3 +322,343 @@ export const LIGHT_JOURNEY = {
   notes:
     "These clips are 3D renders made in Blender from the same calculations the site's tests check, not a live simulation. Sunlight reflects off a flat mirror into a glass prism; each colour is refracted at both faces with Snell's law, with the spread enlarged seven times so it is visible. A pinhole passes a narrow green band and a lens collimates it, which prepares the light to be coherent enough for the slits; picking a colour alone would not do that. Two vertical slits give vertical bright and dark bands. The detector pattern is calculated for 530 nm light, 35 µm slits 180 µm apart and a screen 1 m away (36 mm across), including the single-slit envelope. Each dot is one detection drawn from that distribution; a detected photon is absorbed. The curve is the probability, drawn as a guide. Wave spacing, sizes and timing are schematic, and the visible beams stand for light scattered by dust: in a vacuum you would not see a beam from the side.",
 };
+
+export const lightChapters = {
+  "Home": [
+    {
+      "id": "horizon",
+      "label": "Kshitij Pandey",
+      "title": "Kshitij means horizon.<br><em>Welcome to mine.</em>",
+      "body": "",
+      "links": [
+        {
+          "text": "My story ↓",
+          "url": "#chapter-2"
+        },
+        {
+          "text": "Selected work ↗",
+          "url": "/work"
+        }
+      ],
+      "style": "horizon",
+      "src": "/light/horizon.webp"
+    },
+    {
+      "id": "3",
+      "label": "On stage",
+      "title": "Hi, I’m Kshitij.",
+      "body": "I studied astrophysics. These days I explain physics in Hindi, test curious claims and build tools for people who ask questions.",
+      "links": [
+        {
+          "text": "Watch Astro Kshitij ↗",
+          "url": "https://www.youtube.com/@astrokshitij"
+        },
+        {
+          "text": "About me →",
+          "url": "/about"
+        }
+      ],
+      "style": "stage",
+      "src": "/images/home/tedx/3.jpg"
+    },
+    {
+      "id": "9th-class-exhibition",
+      "label": "Class 9",
+      "title": "Time travel, on a school table.",
+      "body": "I wanted someone else to find wormholes as fascinating as I did.",
+      "links": [
+        {
+          "text": "The story so far →",
+          "url": "/about"
+        }
+      ],
+      "style": "archive",
+      "caption": "School science exhibition · Class 9",
+      "src": "/images/story/9th-class-exhibition.jpg"
+    },
+    {
+      "id": "sand",
+      "label": "Gravitation  /  Schematic",
+      "title": "How energetic can a collision get?",
+      "body": "My co-authors and I studied particle collisions near naked singularities.",
+      "links": [
+        {
+          "text": "Read the paper ↗",
+          "url": "https://www.sciencedirect.com/science/article/abs/pii/S2212686425002948"
+        }
+      ],
+      "style": "motion",
+      "src": ""
+    },
+    {
+      "id": "ladakh",
+      "label": "Ladakh  /  May 2024",
+      "title": "“What did the Big Bang collide with?”",
+      "body": "A child asked me this. I gave him a confident answer. I was wrong.",
+      "links": [
+        {
+          "text": "Read what I got wrong →",
+          "url": "/blog/the-trouble-with-making-science-simple"
+        }
+      ],
+      "style": "ladakh",
+      "src": "/light/ladakh.webp"
+    },
+    {
+      "id": "prism",
+      "label": "Astro Kshitij",
+      "title": "Can you see it yet?",
+      "body": "Sometimes a minute on camera is enough. Sometimes the question needs an entire film.",
+      "links": [
+        {
+          "text": "Short experiments ↗",
+          "url": "https://www.instagram.com/astro.kshitij/"
+        },
+        {
+          "text": "Longer stories ↗",
+          "url": "https://www.youtube.com/@astrokshitij"
+        }
+      ],
+      "style": "prism",
+      "src": "/light/prism.webp"
+    },
+    {
+      "id": "studio",
+      "label": "Behind the camera",
+      "title": "How would I explain this in Hindi?",
+      "body": "I try the explanation out loud. That’s usually where I find the gaps.",
+      "links": [
+        {
+          "text": "Watch on YouTube ↗",
+          "url": "https://www.youtube.com/@astrokshitij"
+        },
+        {
+          "text": "Reels ↗",
+          "url": "https://www.instagram.com/astro.kshitij/"
+        }
+      ],
+      "style": "studio",
+      "src": "/light/studio.webp"
+    },
+    {
+      "id": "claim",
+      "label": "Investigations",
+      "title": "The number looked right.",
+      "body": "But did the units hold up? I worked through a claim about an ancient text and the speed of light.",
+      "links": [
+        {
+          "text": "Check my working ↗",
+          "url": "/blog/did-an-ancient-text-know-the-speed-of-light"
+        },
+        {
+          "text": "All writing →",
+          "url": "/blog"
+        }
+      ],
+      "style": "claim",
+      "src": "/light/claim.webp"
+    },
+    {
+      "id": "msc-research",
+      "label": "Building",
+      "title": "Why did they stop here?",
+      "body": "At BookMyForex, I study where people leave an order unfinished and test ways to help them finish it.",
+      "links": [
+        {
+          "text": "Explore my work →",
+          "url": "/work"
+        }
+      ],
+      "style": "archive",
+      "caption": "From my research years",
+      "src": "/images/story/msc-research.jpg"
+    },
+    {
+      "id": "sand",
+      "label": "Products & AI",
+      "title": "So I built it.",
+      "body": "Next Orbit helps students explore physics. Axion is my experiment with a voice assistant for creators.",
+      "links": [
+        {
+          "text": "What I build →",
+          "url": "/work"
+        }
+      ],
+      "style": "motion blue",
+      "src": ""
+    },
+    {
+      "id": "chai",
+      "label": "Contact",
+      "title": "What are you curious about?",
+      "body": "",
+      "links": [
+        {
+          "text": "Start a conversation →",
+          "url": "/contact"
+        }
+      ],
+      "style": "chai",
+      "src": "/light/chai.webp"
+    }
+  ],
+  "About": [
+    {
+      "id": "telescope",
+      "label": "About  /  Kshitij Pandey",
+      "title": "I failed Class 6.",
+      "body": "Three years later, I was representing my school at a science exhibition. Physics had a way of keeping my attention.",
+      "links": [
+        {
+          "text": "The research years ↓",
+          "url": "#chapter-2"
+        }
+      ],
+      "style": "archive",
+      "caption": "Still looking up",
+      "src": "/images/story/telescope.jpg"
+    },
+    {
+      "id": "msc-poster",
+      "label": "Astrophysics & cosmology",
+      "title": "The questions got harder.",
+      "body": "From dark matter at IIT Kanpur to collisions near singularities, I found I liked spending a long time on one problem.",
+      "links": [
+        {
+          "text": "My research ↗",
+          "url": "https://www.sciencedirect.com/science/article/abs/pii/S2212686425002948"
+        }
+      ],
+      "style": "archive",
+      "caption": "Presenting my research",
+      "src": "/images/story/msc-poster.jpg"
+    },
+    {
+      "id": "stats-audience",
+      "label": "The detour",
+      "title": "Then I left the usual path.",
+      "body": "After my master’s, I went into growth. Now I spend as much time thinking about how people make decisions as I do about physics.",
+      "links": [
+        {
+          "text": "Full biography ↗",
+          "url": "#details"
+        },
+        {
+          "text": "My work →",
+          "url": "/work"
+        }
+      ],
+      "style": "archive",
+      "caption": "A conversation about physics",
+      "src": "/images/home/stats-audience.jpg"
+    }
+  ],
+  "Work": [
+    {
+      "id": "prism",
+      "label": "Selected work",
+      "title": "Physics in public.",
+      "body": "From a paper strip with a half twist to a question about the shape of time.",
+      "links": [
+        {
+          "text": "YouTube ↗",
+          "url": "https://www.youtube.com/@astrokshitij"
+        },
+        {
+          "text": "Instagram ↗",
+          "url": "https://www.instagram.com/astro.kshitij/"
+        },
+        {
+          "text": "Talks →",
+          "url": "/contact"
+        }
+      ],
+      "style": "prism",
+      "src": "/light/prism.webp"
+    },
+    {
+      "id": "sand",
+      "label": "Gravitation  /  Schematic",
+      "title": "How energetic can a collision get?",
+      "body": "My co-authors and I studied particle collisions near naked singularities.",
+      "links": [
+        {
+          "text": "Read the paper ↗",
+          "url": "https://www.sciencedirect.com/science/article/abs/pii/S2212686425002948"
+        }
+      ],
+      "style": "motion",
+      "src": ""
+    },
+    {
+      "id": "sand",
+      "label": "Products & AI",
+      "title": "What happens after the first click?",
+      "body": "BookMyForex is where I study growth. Next Orbit helps students explore physics. Axion is my experiment with a voice assistant for creators.",
+      "links": [
+        {
+          "text": "Product case studies ↗",
+          "url": "https://nextleap.app/portfolio/kshitij-pandey"
+        },
+        {
+          "text": "Get in touch →",
+          "url": "/contact"
+        }
+      ],
+      "style": "motion blue",
+      "src": ""
+    }
+  ],
+  "Writing": [
+    {
+      "id": "claim",
+      "label": "Writing",
+      "title": "Notes & investigations.",
+      "body": "",
+      "links": [
+        {
+          "text": "Did an ancient text know the speed of light?",
+          "url": "/blog/did-an-ancient-text-know-the-speed-of-light"
+        },
+        {
+          "text": "The trouble with making science simple",
+          "url": "/blog/the-trouble-with-making-science-simple"
+        },
+        {
+          "text": "Can AI make a scientific discovery?",
+          "url": "/blog/ai-is-getting-better-at-science"
+        },
+        {
+          "text": "How might the universe end?",
+          "url": "/blog/how-the-universe-might-actually-die"
+        },
+        {
+          "text": "Browse the archive ↓",
+          "url": "#details"
+        }
+      ],
+      "style": "index",
+      "src": "/light/claim.webp"
+    }
+  ],
+  "Contact": [
+    {
+      "id": "chai",
+      "label": "Contact",
+      "title": "Pull up a chair.",
+      "body": "Tell me what you’re working on, invite me to speak or point out something I missed.",
+      "links": [
+        {
+          "text": "astrokshitij5@gmail.com ↗",
+          "url": "mailto:astrokshitij5@gmail.com"
+        },
+        {
+          "text": "Enquiry form ↗",
+          "url": "#details"
+        }
+      ],
+      "style": "chai",
+      "src": "/light/chai.webp"
+    }
+  ]
+} as const;

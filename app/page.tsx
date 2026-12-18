@@ -1,5 +1,4 @@
-import { LightJourneyStage } from "@/components/site/light-journey-stage";
-
+import { Cinema } from "@/components/site/cinema";
 export default function Home() {
-  return <LightJourneyStage />;
+  return <Cinema page="Home" />;
 }

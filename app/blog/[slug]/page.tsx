@@ -153,7 +153,7 @@ export default async function PostPage({ params }: Params) {
           __html: JSON.stringify(breadcrumbJsonLd).replace(/</g, "\\u003c"),
         }}
       />
-      <article className="article-shell">
+      <article className="article-shell" data-ladakh={post.slug === "the-trouble-with-making-science-simple" ? "" : undefined}>
         <header className="article-hero relative isolate overflow-hidden border-b border-white/10 bg-black pt-32 sm:pt-40">
           <div className="mx-auto max-w-3xl px-5 pb-14 sm:px-8">
             <Link

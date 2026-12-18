@@ -10,6 +10,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const pages: MetadataRoute.Sitemap = [
     "",
+    "/work",
     "/about",
     "/blog",
     "/contact",

@@ -19,7 +19,7 @@ export function ScrollMotion() {
       ".featured-post", ".post-card",
       ".section-inner > .eyebrow", ".section-inner > h2",
       ".section-inner > .closing-bottom", ".channel-list > a",
-      "main figure", ".contact-grid > div",
+      "main figure:not(.photo-print)", ".contact-grid > div",
       ".enquiry-form", "[data-story-section] > h2",
       "[data-story-section] > p", ".article-body h2", ".article-body p",
       ".next-page",

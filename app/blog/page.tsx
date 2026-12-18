@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { socialMeta, FEED_ALTERNATE } from "@/lib/seo";
-import { PageHero } from "@/components/site/page-hero";
+import { Cinema } from "@/components/site/cinema";
 import { Eyebrow, Section, NextPage } from "@/components/site/ui";
 import { ArrowGlyph } from "@/components/site/icons";
 import { getPosts } from "@/lib/posts";
@@ -23,11 +23,8 @@ export default function BlogPage() {
   const [featured, ...posts] = getPosts();
   return (
     <>
-      <PageHero
-        eyebrow={PAGE_COPY.writing.eyebrow}
-        title={PAGE_COPY.writing.title}
-        dek={PAGE_COPY.writing.intro}
-      />
+      <Cinema page="Writing" />
+      <div id="details" />
       <Section>
         {featured && (
           <article className="essay-feature">

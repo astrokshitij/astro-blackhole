@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { socialMeta, FEED_ALTERNATE } from "@/lib/seo";
-import { PageHero } from "@/components/site/page-hero";
+import { Cinema } from "@/components/site/cinema";
 import { Eyebrow, Section } from "@/components/site/ui";
 import { EnquiryForm } from "@/components/site/enquiry-form";
 import { SocialLinks } from "@/components/site/social-links";
@@ -20,11 +20,8 @@ export const metadata: Metadata = {
 export default function ContactPage() {
   return (
     <>
-      <PageHero
-        eyebrow="Contact / Let's talk"
-        title={CONTACT.title}
-        dek={CONTACT.intro}
-      />
+      <Cinema page="Contact" />
+      <div id="details" />
       <Section>
         <div className="contact-grid">
           <div>

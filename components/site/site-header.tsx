@@ -4,7 +4,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { SITE } from "@/lib/content";
 const NAV = [
-  { label: "Work", href: "/#work" },
+  { label: "Work", href: "/work" },
   { label: "About", href: "/about" },
   { label: "Writing", href: "/blog" },
   { label: "Contact", href: "/contact" },
@@ -39,7 +39,6 @@ export function SiteHeader() {
     };
   }, [open]);
   const active = (href: string) => {
-    if (href === "/#work") return false;
     return pathname === href || pathname.startsWith(href + "/");
   };
   return (
