@@ -1439,3 +1439,130 @@ body:not([data-reading-theme="light"]) .article-shell .prose-astro :is(p, li) {
 @media (max-width: 600px) {
   .cinema .progressbar select {width:45%}
 }
+
+/* Touch readers scroll through a continuous photographic essay. */
+.cinema .chapter-picker { display: contents }
+.cinema .chapter-picker > span { display: none }
+.cinema[data-flow] {
+  clip-path: none;
+}
+.cinema[data-flow] section {
+  scroll-snap-align: none;
+  pointer-events: auto;
+}
+.cinema[data-flow] .copy { transform: none }
+.cinema[data-flow] .prism .dim { display: none }
+.cinema[data-flow] .path + circle { display: none }
+@media (max-width: 900px), (pointer: coarse), (max-aspect-ratio: 1/1) {
+  .cinema .progressbar {
+    background: linear-gradient(transparent, #090706ed 36%, #090706);
+    height: calc(64px + env(safe-area-inset-bottom));
+    padding: 18px 6vw env(safe-area-inset-bottom);
+    font: 14px var(--font-lato), Georgia, serif;
+    text-transform: none;
+    color: #ebd7bb;
+  }
+  .cinema .progressbar .dots { display: none }
+  .cinema .progressbar .chapter-picker {
+    display: grid;
+    position: relative;
+    place-items: center;
+    min-height: 44px;
+    padding-inline: 12px;
+  }
+  .cinema .chapter-picker > span { display: block; color: #ffd899 }
+  .cinema .chapter-picker > span::after {
+    content: "";
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    margin: 0 0 3px 8px;
+    border: solid currentColor;
+    border-width: 0 1px 1px 0;
+    transform: rotate(45deg);
+  }
+  .cinema .chapter-picker:focus-within { outline: 1px solid currentColor }
+  .cinema .progressbar .chapter-picker select {
+    display: block;
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    opacity: 0;
+    font-size: 16px;
+    pointer-events: auto;
+  }
+  .cinema .chapter-picker:has(option:only-child) { display: none }
+  .cinema .progressbar > a {
+    display: grid;
+    place-items: center;
+    font-family: Georgia, serif;
+  }
+}
+@media (min-height: 556px) and (max-width: 760px),
+       (min-height: 556px) and (max-aspect-ratio: 1/1) {
+  .cinema section:not(.horizon) {
+    min-height: 0;
+    padding-block: 49svh clamp(56px, 8svh, 90px);
+    background: #090706;
+    align-items: start;
+  }
+  body:has(.cinema) .main-nav { height: 64px }
+  body:has(.cinema) .site-header {
+    background: linear-gradient(#090706 5%, #090706f5 70%, transparent);
+    padding-bottom: 16px;
+    pointer-events: none;
+  }
+  body:has(.cinema) .site-header > * { pointer-events: auto }
+  .cinema section:not(:first-child) { scroll-margin-top: 46px }
+  .cinema section.horizon { min-height: 93svh; padding-bottom: 7svh }
+  .cinema section.horizon .bg { height: 100svh }
+  .cinema section.stage { padding-top: 53svh }
+  .cinema section.archive { padding-top: 47svh }
+  .cinema section.index { padding-top: 36svh }
+  .cinema section:last-of-type { padding-bottom: max(100px, 14svh) }
+  .cinema section:not(.horizon) .layer {
+    mask-image: linear-gradient(transparent, black 9svh, black 39svh, transparent 57svh);
+  }
+  .cinema .horizon .layer {
+    mask-image: linear-gradient(black 78%, transparent);
+  }
+  .cinema .stage .layer .bg {
+    top: max(64px, 8svh);
+    height: 43svh;
+    object-position: left top;
+  }
+  .cinema .archive .layer .photo-print { top: 8svh }
+  .cinema .motion .layer svg { top: 25svh }
+  .cinema .studio .bars i { animation: none; transform: scaleY(.35) }
+  .cinema .studio .bars i:nth-child(3n) { transform: scaleY(.72) }
+  .cinema .studio .bars i:nth-child(5n) { transform: scaleY(.98) }
+  .cinema .studio .bars i:nth-child(7n) { transform: scaleY(.16) }
+  .cinema .copy .headline { text-wrap: balance }
+  .cinema .copy p { line-height: 1.52; text-wrap: pretty }
+  .cinema .horizon .copy { animation-duration: .65s; animation-delay: 0s }
+  .cinema .horizon .bg { animation-duration: 1.2s }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html:has(.cinema[data-flow]) { scroll-behavior: smooth }
+  @supports (animation-timeline: view()) {
+    .cinema[data-flow] section { view-timeline: --chapter block }
+    .cinema[data-flow] section:not(.horizon) .layer {
+      animation: photo-drift linear both;
+      animation-timeline: --chapter;
+      animation-range: entry 0% exit 100%;
+    }
+    @keyframes photo-drift {
+      from { translate: 0 -2svh }
+      to { translate: 0 2svh }
+    }
+    .cinema[data-flow] .motion .path {
+      animation: trace-orbit linear both;
+      animation-timeline: --chapter;
+      animation-range: entry 10% entry 75%;
+    }
+    @keyframes trace-orbit {
+      from { stroke-dashoffset: 1 }
+      to { stroke-dashoffset: 0 }
+    }
+  }
+}

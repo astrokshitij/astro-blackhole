@@ -16,7 +16,52 @@ export function JourneyMotion({
     const sections = Array.from(root.querySelectorAll("section"));
     const short = matchMedia("(max-height: 555px)");
     const media = matchMedia("(prefers-reduced-motion: reduce)");
+    const touch = matchMedia(
+      "(max-width: 900px), (pointer: coarse), (max-aspect-ratio: 1/1)",
+    );
     let frame = 0;
+    let tracker: IntersectionObserver | undefined;
+    let flow = false;
+
+    // In native flow, the browser owns the entire swipe. Only the chapter
+    // picker needs to know when a section crosses the viewport midpoint.
+    function configure() {
+      tracker?.disconnect();
+      window.removeEventListener("scroll", schedule);
+      cancelAnimationFrame(frame);
+      frame = 0;
+      const wasFlow = flow;
+      flow = short.matches || touch.matches || media.matches;
+      root.toggleAttribute("data-flow", flow);
+      if (!flow) {
+        paint();
+        window.addEventListener("scroll", schedule, { passive: true });
+        return;
+      }
+      if (!wasFlow) {
+        for (const section of sections) {
+          section.inert = false;
+          section.classList.remove("hiddenScene");
+          for (const prop of ["--shift", "--beam", "--r"])
+            section.style.removeProperty(prop);
+          section.querySelectorAll(".path, .flash").forEach(el =>
+            el.removeAttribute("style"),
+          );
+        }
+      }
+      const edge = Math.max(0, Math.floor(innerHeight / 2) - 1);
+      tracker = new IntersectionObserver((_, source) => {
+        if (tracker !== source) return;
+        const mid = innerHeight / 2;
+        const index = sections.findIndex(section => {
+          const box = section.getBoundingClientRect();
+          return box.top <= mid && box.bottom > mid;
+        });
+        bar.hidden = index < 0 || short.matches;
+        if (index >= 0) setCurrent(index);
+      }, { rootMargin: `-${edge}px 0px` });
+      sections.forEach(section => tracker!.observe(section));
+    }
     function paint() {
       frame = 0;
       const h = innerHeight;
@@ -24,23 +69,17 @@ export function JourneyMotion({
       const active = boxes.findIndex(
         (b) => b.top <= h * 0.5 && b.bottom > h * 0.5,
       );
-      // Keep one complete scene readable even when a finger stops mid-swipe.
-      // Let long sections scroll naturally before and after the pinned area.
-      const pinned = !short.matches && !media.matches;
-      root.toggleAttribute("data-flow", !pinned);
-      bar.hidden = active < 0 || short.matches;
+      bar.hidden = active < 0;
       if (active >= 0) setCurrent(active);
       sections.forEach((s, i) => {
         const b = boxes[i];
-        const hidden = pinned && i !== active;
+        const hidden = i !== active;
         s.classList.toggle("hiddenScene", hidden);
         s.inert = hidden;
         if (hidden) return;
-        const delta = pinned
-          ? Math.max(0, b.top) + Math.min(0, b.bottom - h)
-          : 0;
+        const delta = Math.max(0, b.top) + Math.min(0, b.bottom - h);
         const r = delta / h;
-        const f = pinned ? clamp(1.04 - r * 2) : 1;
+        const f = clamp(1.04 - r * 2);
         s.style.setProperty("--r", String(r));
         const shift =
           (i === 0 && delta > 0) || (i === sections.length - 1 && delta < 0)
@@ -59,21 +98,22 @@ export function JourneyMotion({
       });
     }
     function schedule() {
-      if (!frame) frame = requestAnimationFrame(paint);
+      if (!flow && !frame) frame = requestAnimationFrame(paint);
     }
     root.dataset.active = "true";
-    paint();
-    window.addEventListener("scroll", schedule, { passive: true });
-    window.addEventListener("resize", schedule);
-    media.addEventListener("change", schedule);
+    configure();
+    window.addEventListener("resize", configure);
+    const queries = [media, touch, short];
+    queries.forEach(q => q.addEventListener("change", configure));
     const observer = new ResizeObserver(schedule);
     observer.observe(root);
     return () => {
       cancelAnimationFrame(frame);
+      tracker?.disconnect();
       observer.disconnect();
       window.removeEventListener("scroll", schedule);
-      window.removeEventListener("resize", schedule);
-      media.removeEventListener("change", schedule);
+      window.removeEventListener("resize", configure);
+      queries.forEach(q => q.removeEventListener("change", configure));
     };
   }, []);
   const href = (i: number) =>
@@ -85,22 +125,28 @@ export function JourneyMotion({
       <span>
         {page} / {String(current + 1).padStart(2, "0")}
       </span>
-      <select
-        aria-label="Choose a chapter"
-        value={current}
-        onChange={(e) => {
-          const target = href(Number(e.target.value));
-          if (location.hash === target)
-            document.querySelector(target)?.scrollIntoView();
-          else location.hash = target;
-        }}
-      >
-        {labels.map((label, i) => (
-          <option value={i} key={label}>
-            {i + 1}. {label}
-          </option>
-        ))}
-      </select>
+      <label className="chapter-picker">
+        <span>Chapters</span>
+        <select
+          aria-label="Choose a chapter"
+          value={current}
+          onChange={(e) => {
+            const target = href(Number(e.target.value));
+            if (ref.current?.parentElement?.hasAttribute("data-flow")) {
+              if (location.hash !== target) history.pushState(null, "", target);
+              document.querySelector(target)?.scrollIntoView({behavior: "instant"});
+            } else if (location.hash === target)
+              document.querySelector(target)?.scrollIntoView();
+            else location.hash = target;
+          }}
+        >
+          {labels.map((label, i) => (
+            <option value={i} key={label}>
+              {i + 1}. {label}
+            </option>
+          ))}
+        </select>
+      </label>
       <div className="dots">
         {labels.map((label, i) => (
           <a
