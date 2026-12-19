@@ -1,4 +1,5 @@
 import { lightChapters } from "@/lib/content";
+import { AmbientPhoto } from "./ambient-photo";
 import { JourneyMotion } from "./journey-motion";
 
 function Diagram({ blue }: { blue: boolean }) {
@@ -100,7 +101,7 @@ function Diagram({ blue }: { blue: boolean }) {
 export function Cinema({ page }: { page: keyof typeof lightChapters }) {
   const chapters = lightChapters[page];
   return (
-    <div className="cinema" data-page={page}>
+    <div className="cinema" data-page={page} data-flow>
       {chapters.map((s, i) => {
         const Title = i ? "h2" : "h1";
         const [first, second] = s.title.split("<br>");
@@ -139,7 +140,9 @@ export function Cinema({ page }: { page: keyof typeof lightChapters }) {
                     }
                     src={s.src}
                   />
-                  {s.id === "horizon" && <i className="glint" />}
+                  {(s.id === "horizon" || s.id === "ladakh" || s.id === "chai") && (
+                    <AmbientPhoto kind={s.id} />
+                  )}
                 </>
               )}
             </div>

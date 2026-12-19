@@ -1566,3 +1566,63 @@ body:not([data-reading-theme="light"]) .article-shell .prose-astro :is(p, li) {
     }
   }
 }
+
+/* Living photographs: the browser scrolls the complete scene normally.
+   The overlays use source-image coordinates and never move the text. */
+.cinema[data-flow] .layer { position: absolute }
+.cinema[data-flow] section .layer { animation: none; translate: none }
+.cinema[data-flow] .horizon .bg { animation: none }
+.cinema[data-flow] .horizon .copy { animation: none }
+.cinema[data-flow] .bg { transform: none }
+.cinema[data-flow] .chai .layer::before { display: none }
+.cinema .ambient-photo {
+  position: absolute;
+  pointer-events: none;
+  visibility: hidden;
+}
+.cinema[data-flow] .motion .path { animation: none; stroke-dashoffset: 0 }
+.cinema[data-flow] .motion .flash { opacity: .65 }
+.cinema[data-flow] .spin { animation-duration: 150s }
+.cinema[data-flow] .studio .bars i { animation-duration: 3s !important }
+.cinema[data-active] section:not([data-on-screen]) .spin,
+.cinema[data-active] section:not([data-on-screen]) .bars i,
+.cinema[data-motion-paused] * { animation-play-state: paused !important }
+.cinema .chapter-count { display: flex; align-items: center; gap: 8px }
+.cinema .ambient-toggle {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  flex: 0 0 44px;
+  background: transparent;
+  border: 0;
+  color: #edc48e;
+  border-radius: 50%;
+  cursor: pointer;
+  pointer-events: auto;
+}
+.cinema .ambient-toggle:focus-visible { outline: 2px solid #ffce88 }
+.cinema .ambient-toggle:hover { color: #fff2df }
+.cinema[data-motion-paused] .ambient-photo { visibility: hidden !important }
+@media (min-width: 761px) and (min-aspect-ratio: 1.001) {
+  .cinema[data-flow] section:not(:last-of-type) .layer {
+    mask-image: linear-gradient(transparent 0%, black 8%, black 93%, transparent);
+  }
+  .cinema[data-flow] .horizon .layer {
+    mask-image: linear-gradient(black 0%, black 93%, transparent) !important;
+  }
+}
+@media (max-width: 450px) {
+  .cinema .chapter-count { gap: 0 }
+  .cinema .progressbar { padding-inline: 4vw }
+  .cinema .progressbar .chapter-picker { padding-inline: 4px }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cinema .ambient-photo, .cinema .ambient-toggle { display: none }
+}
+
+/* Keep the fixed controls above any adjacent footer while a chapter is active.
+   Each individual scene owns its text and background stack. */
+.cinema[data-flow] { isolation: auto }
+.cinema[data-flow] section { isolation: isolate }
+.cinema[data-flow] .progressbar { z-index: 40 }

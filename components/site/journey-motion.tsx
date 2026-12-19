@@ -1,6 +1,5 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
-const clamp = (v: number) => Math.min(1, Math.max(0, v));
 export function JourneyMotion({
   page,
   labels,
@@ -10,45 +9,18 @@ export function JourneyMotion({
 }) {
   const ref = useRef<HTMLDivElement>(null);
   const [current, setCurrent] = useState(0);
+  const [paused, setPaused] = useState(false);
   useEffect(() => {
-    const bar = ref.current!,
-      root = bar.parentElement!;
+    const bar = ref.current!;
+    const root = bar.parentElement!;
     const sections = Array.from(root.querySelectorAll("section"));
     const short = matchMedia("(max-height: 555px)");
-    const media = matchMedia("(prefers-reduced-motion: reduce)");
-    const touch = matchMedia(
-      "(max-width: 900px), (pointer: coarse), (max-aspect-ratio: 1/1)",
-    );
-    let frame = 0;
     let tracker: IntersectionObserver | undefined;
-    let flow = false;
+    let visual: IntersectionObserver | undefined;
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)");
 
-    // In native flow, the browser owns the entire swipe. Only the chapter
-    // picker needs to know when a section crosses the viewport midpoint.
     function configure() {
       tracker?.disconnect();
-      window.removeEventListener("scroll", schedule);
-      cancelAnimationFrame(frame);
-      frame = 0;
-      const wasFlow = flow;
-      flow = short.matches || touch.matches || media.matches;
-      root.toggleAttribute("data-flow", flow);
-      if (!flow) {
-        paint();
-        window.addEventListener("scroll", schedule, { passive: true });
-        return;
-      }
-      if (!wasFlow) {
-        for (const section of sections) {
-          section.inert = false;
-          section.classList.remove("hiddenScene");
-          for (const prop of ["--shift", "--beam", "--r"])
-            section.style.removeProperty(prop);
-          section.querySelectorAll(".path, .flash").forEach(el =>
-            el.removeAttribute("style"),
-          );
-        }
-      }
       const edge = Math.max(0, Math.floor(innerHeight / 2) - 1);
       tracker = new IntersectionObserver((_, source) => {
         if (tracker !== source) return;
@@ -62,69 +34,59 @@ export function JourneyMotion({
       }, { rootMargin: `-${edge}px 0px` });
       sections.forEach(section => tracker!.observe(section));
     }
-    function paint() {
-      frame = 0;
-      const h = innerHeight;
-      const boxes = sections.map((s) => s.getBoundingClientRect());
-      const active = boxes.findIndex(
-        (b) => b.top <= h * 0.5 && b.bottom > h * 0.5,
-      );
-      bar.hidden = active < 0;
-      if (active >= 0) setCurrent(active);
-      sections.forEach((s, i) => {
-        const b = boxes[i];
-        const hidden = i !== active;
-        s.classList.toggle("hiddenScene", hidden);
-        s.inert = hidden;
-        if (hidden) return;
-        const delta = Math.max(0, b.top) + Math.min(0, b.bottom - h);
-        const r = delta / h;
-        const f = clamp(1.04 - r * 2);
-        s.style.setProperty("--r", String(r));
-        const shift =
-          (i === 0 && delta > 0) || (i === sections.length - 1 && delta < 0)
-            ? 0
-            : -delta;
-        s.style.setProperty("--shift", shift + "px");
-        s.style.setProperty("--beam", String(f));
-        s.querySelectorAll<SVGPathElement>(".path").forEach((path) => {
-          const pt = path.getPointAtLength(path.getTotalLength() * f);
-          path.style.strokeDashoffset = String(1 - f);
-          path.nextElementSibling?.setAttribute("cx", String(pt.x));
-          path.nextElementSibling?.setAttribute("cy", String(pt.y));
-        });
-        const flash = s.querySelector<SVGElement>(".flash");
-        if (flash) flash.style.opacity = String(clamp((f - 0.87) * 8));
-      });
+    function syncMotion() {
+      let saved = false;
+      try { saved = localStorage.getItem("astro-motion") === "paused"; } catch {}
+      const stop = saved || reduce.matches;
+      root.toggleAttribute("data-motion-paused", stop);
+      setPaused(stop);
     }
-    function schedule() {
-      if (!flow && !frame) frame = requestAnimationFrame(paint);
-    }
+    // Let ordinary browser scrolling own the swipe and wheel. Observe only
+    // scene visibility for navigation and optional decorative animation.
     root.dataset.active = "true";
     configure();
+    syncMotion();
+    visual = new IntersectionObserver(entries => {
+      for (const entry of entries)
+        entry.target.toggleAttribute("data-on-screen", entry.isIntersecting);
+    });
+    sections.forEach(section => visual!.observe(section));
     window.addEventListener("resize", configure);
-    const queries = [media, touch, short];
-    queries.forEach(q => q.addEventListener("change", configure));
-    const observer = new ResizeObserver(schedule);
-    observer.observe(root);
+    reduce.addEventListener("change", syncMotion);
     return () => {
-      cancelAnimationFrame(frame);
       tracker?.disconnect();
-      observer.disconnect();
-      window.removeEventListener("scroll", schedule);
+      visual?.disconnect();
       window.removeEventListener("resize", configure);
-      queries.forEach(q => q.removeEventListener("change", configure));
+      reduce.removeEventListener("change", syncMotion);
     };
   }, []);
+
+  function toggleMotion() {
+    const root = ref.current!.parentElement!;
+    const stop = !paused;
+    root.toggleAttribute("data-motion-paused", stop);
+    try { localStorage.setItem("astro-motion", stop ? "paused" : "playing"); } catch {}
+    setPaused(stop);
+  }
+
   const href = (i: number) =>
     page === "Home" && i === 9 ? "#work" : "#chapter-" + (i + 1);
   const end = current === labels.length - 1;
   const more = ["About", "Contact", "Writing"].includes(page);
   return (
     <div ref={ref} className="progressbar">
-      <span>
-        {page} / {String(current + 1).padStart(2, "0")}
-      </span>
+      <div className="chapter-count">
+        <span>{page} / {String(current + 1).padStart(2, "0")}</span>
+        {(page === "Home" || page === "Contact") && <button type="button" className="ambient-toggle"
+          title={paused ? "Resume ambient motion" : "Pause ambient motion"}
+          aria-label={paused ? "Resume ambient motion" : "Pause ambient motion"}
+          onClick={toggleMotion}
+        >
+          <svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true">
+            {paused ? <path d="M5 3 13 8 5 13Z" /> : <path d="M4.5 3h2v10h-2zM9.5 3h2v10h-2z" />}
+          </svg>
+        </button>}
+      </div>
       <label className="chapter-picker">
         <span>Chapters</span>
         <select
@@ -132,12 +94,8 @@ export function JourneyMotion({
           value={current}
           onChange={(e) => {
             const target = href(Number(e.target.value));
-            if (ref.current?.parentElement?.hasAttribute("data-flow")) {
-              if (location.hash !== target) history.pushState(null, "", target);
-              document.querySelector(target)?.scrollIntoView({behavior: "instant"});
-            } else if (location.hash === target)
-              document.querySelector(target)?.scrollIntoView();
-            else location.hash = target;
+            if (location.hash !== target) history.pushState(null, "", target);
+            document.querySelector(target)?.scrollIntoView({behavior: "instant"});
           }}
         >
           {labels.map((label, i) => (
