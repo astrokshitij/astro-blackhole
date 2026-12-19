@@ -82,7 +82,7 @@ export function Cinema({ page }: { page: keyof typeof lightChapters }) {
               )}
             </div>
             <div className="copy">
-              <small>{s.label}</small>
+              {(!("eyebrow" in s) || s.eyebrow) && <small>{s.label}</small>}
               <Title className="headline">
                 {first}
                 {second && (
@@ -93,11 +93,6 @@ export function Cinema({ page }: { page: keyof typeof lightChapters }) {
                 )}
               </Title>
               {s.body && <p>{s.body}</p>}
-              {s.style === "stage" && (
-                <div className="credits">
-                  100+ talks · TEDx speaker · Perimeter SciComm Collider
-                </div>
-              )}
               <div className={s.style === "index" ? "archive-links" : "links"}>
                 {s.links.map((a) => (
                   <a

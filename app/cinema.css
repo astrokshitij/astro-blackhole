@@ -1907,3 +1907,37 @@ body:not([data-reading-theme="light"]) footer { background: #0d0a08 !important; 
   .cinema[data-flow] section.horizon { padding-top: 12svh }
   .cinema[data-flow] .horizon .copy p { text-shadow: 0 1px 5px #090706 }
 }
+
+/* Home is a photographic essay. The copy is a single considered thought,
+   with supporting detail on the destination pages. Keep the breathing room
+   as the editorial copy gets shorter; don't squeeze more scenes into a swipe. */
+.cinema[data-page="Home"] section:not(.horizon) .copy .headline:first-child {
+  margin-top: 0;
+}
+.cinema[data-page="Home"] section:not(.horizon) .copy p {
+  max-width: 29ch;
+}
+.cinema[data-page="Home"] section:not(.horizon) .copy .links {
+  margin-top: 24px;
+}
+@media (min-width:761px) and (min-aspect-ratio:1.001) {
+  .cinema[data-page="Home"] section:not(.horizon) .copy {
+    width: min(36vw, 560px);
+  }
+  .cinema[data-page="Home"] section:not(.horizon) .copy p {
+    font-size: clamp(18px, 1.45vw, 24px);
+  }
+}
+@media (min-height:556px) and (max-width:760px),
+       (min-height:556px) and (max-aspect-ratio:1/1) {
+  .cinema[data-page="Home"] section:not(.horizon) {
+    min-height: 74svh;
+    padding-bottom: clamp(44px, 7svh, 68px);
+  }
+  .cinema[data-page="Home"] section:not(.horizon) .copy .links {
+    margin-top: 18px;
+  }
+  .cinema[data-page="Home"] section:not(.horizon) .copy p {
+    max-width: 31ch;
+  }
+}

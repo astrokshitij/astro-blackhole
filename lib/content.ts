@@ -329,115 +329,110 @@ export const lightChapters = {
       "id": "horizon",
       "label": "Kshitij Pandey",
       "title": "Kshitij means horizon.<br><em>Welcome to mine.</em>",
-      "body": "Physics, storytelling, and things worth building.",
+      "body": "",
       "links": [
         {
-          "text": "My story ↓",
+          "text": "My story",
           "url": "#chapter-2"
-        },
-        {
-          "text": "Selected work ↗",
-          "url": "/work"
         }
       ],
       "style": "horizon",
-      "src": "/light/horizon.webp"
+      "src": "/light/horizon.webp",
+      "eyebrow": true
     },
     {
       "id": "3",
       "label": "On stage",
-      "title": "Hi, I’m Kshitij.",
-      "body": "I studied astrophysics. Now I explain physics in Hindi and put curious claims to the test.",
+      "title": "I studied the cosmos.",
+      "body": "Now I explain physics in Hindi.",
       "links": [
         {
-          "text": "Watch Astro Kshitij ↗",
-          "url": "https://www.youtube.com/@astrokshitij"
-        },
-        {
-          "text": "About me →",
+          "text": "About me",
           "url": "/about"
         }
       ],
       "style": "stage",
-      "src": "/images/home/tedx/3.jpg"
+      "src": "/images/home/tedx/3.jpg",
+      "eyebrow": false
     },
     {
       "id": "sand",
-      "label": "Gravitation  /  Schematic",
+      "label": "Research / Schematic",
       "title": "How energetic can a collision get?",
-      "body": "My co-authors and I studied particle collisions near naked singularities.",
+      "body": "Our research on collisions near naked singularities.",
       "links": [
         {
-          "text": "Read the paper ↗",
+          "text": "Read the paper",
           "url": "https://www.sciencedirect.com/science/article/abs/pii/S2212686425002948"
         }
       ],
       "style": "motion",
-      "src": ""
+      "src": "",
+      "eyebrow": true
     },
     {
       "id": "ladakh",
       "label": "Ladakh  /  May 2024",
       "title": "“What did the Big Bang collide with?”",
-      "body": "A child asked me this. I gave him a confident answer. I was wrong.",
+      "body": "A child asked. I got it wrong.",
       "links": [
         {
-          "text": "Read what I got wrong →",
+          "text": "Read the story",
           "url": "/blog/the-trouble-with-making-science-simple"
         }
       ],
       "style": "ladakh",
-      "src": "/light/ladakh.webp"
+      "src": "/light/ladakh.webp",
+      "eyebrow": true
     },
     {
       "id": "prism",
       "label": "Astro Kshitij",
-      "title": "Can you see it yet?",
-      "body": "I explain physics in Hindi. A good explanation lets you see the idea before you have to name it.",
+      "title": "See it before you name it.",
+      "body": "",
       "links": [
         {
-          "text": "Short experiments ↗",
-          "url": "https://www.instagram.com/astro.kshitij/"
+          "text": "YouTube",
+          "url": "https://www.youtube.com/@astrokshitij"
         },
         {
-          "text": "Longer stories ↗",
-          "url": "https://www.youtube.com/@astrokshitij"
+          "text": "Instagram",
+          "url": "https://www.instagram.com/astro.kshitij/"
         }
       ],
       "style": "prism",
-      "src": "/light/prism.webp"
+      "src": "/light/prism.webp",
+      "eyebrow": false
     },
     {
       "id": "claim",
       "label": "Investigations",
       "title": "The number looked right.",
-      "body": "But did the units hold up? I worked through a claim about an ancient text and the speed of light.",
+      "body": "An ancient text. A claim about the speed of light.",
       "links": [
         {
-          "text": "Check my working ↗",
+          "text": "Check my working",
           "url": "/blog/did-an-ancient-text-know-the-speed-of-light"
-        },
-        {
-          "text": "All writing →",
-          "url": "/blog"
         }
       ],
       "style": "claim",
-      "src": "/light/claim.webp"
+      "src": "/light/claim.webp",
+      "eyebrow": false
     },
     {
       "id": "builder",
       "label": "Products & AI",
       "title": "Curiosity becomes a tool.",
-      "body": "Next Orbit helps students find their path in physics. Axion explores what a voice-first AI assistant can do.",
+      "body": "Next Orbit guides physics students. Axion explores voice AI.",
       "links": [
         {
-          "text": "What I build →",
+          "text": "What I build",
           "url": "/work#projects"
         }
       ],
       "style": "builder",
-      "src": "/images/work-product-wireframe.webp"
+      "src": "/images/work-product-wireframe.webp",
+      "eyebrow": false
     },
     {
       "id": "chai",
@@ -446,12 +441,13 @@ export const lightChapters = {
       "body": "",
       "links": [
         {
-          "text": "Start a conversation →",
+          "text": "Say hello",
           "url": "/contact"
         }
       ],
       "style": "chai",
-      "src": "/light/chai.webp"
+      "src": "/light/chai.webp",
+      "eyebrow": false
     }
   ],
   "About": [
