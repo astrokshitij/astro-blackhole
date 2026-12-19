@@ -19,6 +19,12 @@ export function JourneyMotion({
     const compact = matchMedia("(max-width: 639px), (min-width: 1024px)");
     let tracker: IntersectionObserver | undefined;
     let visual: IntersectionObserver | undefined;
+    let scrollFrame = 0;
+    let settleTimer: ReturnType<typeof setTimeout> | undefined;
+    const home = page === "Home";
+    const activeScenes = new Set<Element>();
+    const art = new Map(sections.map(s=>[s,s.querySelector<HTMLElement>(".scene-art")]));
+    const trace = root.querySelector<HTMLElement>(".journey-trace span");
     const reduce = matchMedia("(prefers-reduced-motion: reduce)");
 
     function configure() {
@@ -38,11 +44,40 @@ export function JourneyMotion({
       }, { rootMargin: `-${edge}px 0px` });
       sections.forEach(section => tracker!.observe(section));
     }
-    function onScroll() {
-      const end = root.getBoundingClientRect().bottom;
+    function renderScroll() {
+      scrollFrame = 0;
+      const box = root.getBoundingClientRect();
       const threshold = compact.matches ? innerHeight / 2 : innerHeight - 4;
-      const hide = end < threshold;
+      const hide = box.bottom < threshold;
       if (bar.hidden !== hide) bar.hidden = hide;
+      if (!home) return;
+      const clamp = (n: number) => Math.max(0, Math.min(1, n));
+      const fraction = clamp(-box.top / Math.max(1, box.height - innerHeight));
+      if (trace) trace.style.transform = `scaleX(${fraction.toFixed(4)})`;
+      if (reduce.matches || root.hasAttribute("data-motion-paused")) return;
+      // Measure only visible scenes and apply lightweight composited motion.
+      const mobile = innerWidth < 761 || innerWidth <= innerHeight;
+      const changes = [...activeScenes].flatMap(scene => {
+        const target = art.get(scene as HTMLElement);
+        if (!target || (scene as HTMLElement).classList.contains("stage")) return [];
+        const rect = scene.getBoundingClientRect();
+        const p = clamp((innerHeight - rect.top) / (innerHeight + rect.height));
+        return [[target,p] as const];
+      });
+      for (const [target,p] of changes) {
+        target.style.transform = `translate3d(0,${((p-.5)*(mobile?88:136)).toFixed(2)}px,0) scale(${(1.015 + p*.07).toFixed(4)})`;
+      }
+    }
+    function onScroll() {
+      if (!scrollFrame) scrollFrame = requestAnimationFrame(renderScroll);
+    }
+    function onSwipe() {
+      if (home && !reduce.matches) {
+        if (!root.hasAttribute("data-scrolling")) root.setAttribute("data-scrolling","");
+        clearTimeout(settleTimer);
+        settleTimer = setTimeout(()=>root.removeAttribute("data-scrolling"),140);
+      }
+      onScroll();
     }
     function syncMotion() {
       let saved = false;
@@ -50,6 +85,7 @@ export function JourneyMotion({
       const stop = saved || reduce.matches;
       root.toggleAttribute("data-motion-paused", stop);
       setPaused(stop);
+      onScroll();
     }
     // Let ordinary browser scrolling own the swipe and wheel. Observe only
     // scene visibility for navigation and optional decorative animation.
@@ -57,18 +93,28 @@ export function JourneyMotion({
     configure();
     syncMotion();
     visual = new IntersectionObserver(entries => {
-      for (const entry of entries)
+      for (const entry of entries) {
         entry.target.toggleAttribute("data-on-screen", entry.isIntersecting);
+        if (entry.isIntersecting) activeScenes.add(entry.target);
+        else activeScenes.delete(entry.target);
+      }
+      onScroll();
     });
     sections.forEach(section => visual!.observe(section));
     window.addEventListener("resize", configure);
-    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    onScroll();
+    window.addEventListener("scroll", onSwipe, { passive: true });
     reduce.addEventListener("change", syncMotion);
     return () => {
       tracker?.disconnect();
       visual?.disconnect();
+      cancelAnimationFrame(scrollFrame);
+      clearTimeout(settleTimer);
+      root.removeAttribute("data-scrolling");
       window.removeEventListener("resize", configure);
-      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+      window.removeEventListener("scroll", onSwipe);
       reduce.removeEventListener("change", syncMotion);
     };
   }, []);

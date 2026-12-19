@@ -11,19 +11,19 @@ const bounds: Record<AmbientKind, Bounds> = {
   horizon: [444, 194, 300, 114],
   ladakh: [330, 81, 466, 105],
   chai: [451, 129, 177, 113],
-  prism: [392, 181, 408, 60],
+  prism: [200, 175, 600, 76],
 };
 const TAU = Math.PI * 2;
 
 function light(g: CanvasRenderingContext2D, t: number) {
-  const strength = 0.5 - 0.5 * Math.cos(t * TAU / 11);
+  const strength = 0.5 - 0.5 * Math.cos(t * TAU / 8);
   g.globalCompositeOperation = "lighter";
   g.save();
   g.translate(576, 248);
   g.scale(105, 37);
   const glow = g.createRadialGradient(0, 0, 0, 0, 0, 1);
-  glow.addColorStop(0, `rgba(255,180,79,${0.018 + strength * 0.09})`);
-  glow.addColorStop(0.38, `rgba(255,115,30,${strength * 0.038})`);
+  glow.addColorStop(0, `rgba(255,180,79,${0.035 + strength * 0.20})`);
+  glow.addColorStop(0.38, `rgba(255,115,30,${strength * 0.07})`);
   glow.addColorStop(1, "transparent");
   g.fillStyle = glow;
   g.fillRect(-1, -1, 2, 2);
@@ -43,6 +43,7 @@ function bird(g: CanvasRenderingContext2D, t: number) {
   g.globalAlpha = Math.min(1, f * 10, (1 - f) * 10) * 0.92;
   g.translate(x, y);
   g.rotate(0.09 * Math.sin(f * TAU));
+  g.scale(1.25,1.25);
   g.fillStyle = "#120f0e";
   g.beginPath();
   g.moveTo(0, 0.4);
@@ -75,11 +76,30 @@ function makePrism(image: HTMLImageElement) {
   const side = c.createLinearGradient(0,0,w*2,0);
   side.addColorStop(0,"transparent"); side.addColorStop(.3,"#000"); side.addColorStop(1,"#000");
   c.fillStyle=side; c.fillRect(0,0,w*2,h*2);
+  const pulse = document.createElement("canvas");
+  pulse.width = layer.width; pulse.height = layer.height;
+  const beam = pulse.getContext("2d")!;
   return (target: CanvasRenderingContext2D, t: number) => {
     target.save();
     target.globalCompositeOperation = "lighter";
-    target.globalAlpha = .025 + .13 * (.5 - .5*Math.cos(t * TAU / 9));
+    target.globalAlpha = .06 + .16 * (.5 - .5*Math.cos(t * TAU / 7));
     target.drawImage(layer, x,y,w,h);
+    // A passing illumination sweeps along the photographed beam. Feathered
+    // from the original source, not a synthetic ray painted over the glass.
+    const age = (t % 7.5) / 3.2;
+    if (age < 1) {
+      beam.globalCompositeOperation = "source-over";
+      beam.clearRect(0,0,pulse.width,pulse.height);
+      beam.drawImage(layer,0,0);
+      beam.globalCompositeOperation = "destination-in";
+      const center = -160 + age*(pulse.width+320);
+      const spotlight = beam.createLinearGradient(center-160,0,center+160,0);
+      spotlight.addColorStop(0,"transparent"); spotlight.addColorStop(.5,"#000");
+      spotlight.addColorStop(1,"transparent");
+      beam.fillStyle=spotlight; beam.fillRect(0,0,pulse.width,pulse.height);
+      target.globalAlpha = .52;
+      target.drawImage(pulse,x,y,w,h);
+    }
     target.restore();
   };
 }
@@ -120,8 +140,8 @@ function makeSteam(image: HTMLImageElement) {
         const v = row / (h * scale);
         const envelope = Math.sin(Math.PI * v);
         const wave = t * 2.2 + v * 12 + phase;
-        const dx = envelope * (4.4 * Math.sin(wave) + 1.8 * Math.sin(wave * 0.67));
-        const dy = envelope * (3.1 * Math.cos(wave * 0.91) + 1.4 * Math.sin(t * 1.1 + v*19));
+        const dx = envelope * (5.5 * Math.sin(wave) + 1.8 * Math.sin(wave * 0.67));
+        const dy = envelope * (4.0 * Math.cos(wave * 0.91) + 1.4 * Math.sin(t * 1.1 + v*19));
         context.drawImage(
           image, (x + dx) * sx, (y + row / scale + dy) * sy, w * sx, 2 / scale * sy,
           0, row, w * scale, 2,
@@ -141,7 +161,7 @@ function makeSteam(image: HTMLImageElement) {
       const spread = 3 + age*7;
       target.scale(spread, 5 + age*8);
       const light = target.createRadialGradient(0,0,0,0,0,1);
-      light.addColorStop(0,`rgba(234,181,117,${.075 * Math.sin(age*Math.PI)})`);
+      light.addColorStop(0,`rgba(234,181,117,${.14 * Math.sin(age*Math.PI)})`);
       light.addColorStop(1,"transparent");
       target.fillStyle=light;
       target.fillRect(-1,-1,2,2);
@@ -181,7 +201,7 @@ export function AmbientPhoto({ kind }: { kind: AmbientKind }) {
       const [px, py] = css.objectPosition.split(" ").map((v) => parseFloat(v) / 100);
       const x = image.offsetLeft + (image.clientWidth - ratio * 800) * px;
       const y = image.offsetTop + (image.clientHeight - ratio * 450) * py;
-      const dpr = Math.min(2, Math.max(1, devicePixelRatio * ratio));
+      const dpr = Math.min(innerWidth < 761 ? 1.25 : 2, Math.max(1, devicePixelRatio * ratio));
       canvas.width = Math.ceil(width * dpr);
       canvas.height = Math.ceil(height * dpr);
       Object.assign(canvas.style, {
@@ -201,7 +221,7 @@ export function AmbientPhoto({ kind }: { kind: AmbientKind }) {
     }
     function tick(now: number) {
       frame = 0;
-      if (!allowed()) return;
+      if (!allowed() || root.hasAttribute("data-scrolling")) return;
       const elapsed = now - last;
       if (elapsed >= 1000 / 24) {
         t += Math.min(elapsed, 100) / 1000;
@@ -217,6 +237,9 @@ export function AmbientPhoto({ kind }: { kind: AmbientKind }) {
         canvas.style.visibility = "hidden";
       } else {
         canvas.style.visibility = "visible";
+        if (root.hasAttribute("data-scrolling")) {
+          cancelAnimationFrame(frame); frame = 0; return;
+        }
         if (!frame) {
           last = performance.now();
           render();
@@ -232,7 +255,7 @@ export function AmbientPhoto({ kind }: { kind: AmbientKind }) {
     const resize = new ResizeObserver(layout);
     resize.observe(image);
     const settings = new MutationObserver(reconcile);
-    settings.observe(root, { attributes: true, attributeFilter: ["data-motion-paused"] });
+    settings.observe(root, { attributes: true, attributeFilter: ["data-motion-paused", "data-scrolling"] });
     image.addEventListener("load", layout);
     reduce.addEventListener("change", reconcile);
     document.addEventListener("visibilitychange", reconcile);
