@@ -1059,3 +1059,383 @@ body:not([data-reading-theme="light"])
     background: linear-gradient(#080604aa, transparent 12%, #090706 33%);
   }
 }
+
+/* Each chapter owns the viewport until the next chapter takes focus. */
+.cinema[data-active] .copy {
+  transform: translateY(var(--shift, 0));
+  opacity: 1;
+}
+.cinema[data-flow] .layer {
+  position: absolute;
+}
+.cinema[data-flow] section {
+  overflow: hidden;
+}
+.cinema section:not(.hiddenScene) .copy {
+  pointer-events: auto;
+}
+.cinema .credits {
+  font:
+    15px/1.55 var(--font-lato),
+    sans-serif;
+  color: #f6d7ab;
+  max-width: 33vw;
+  margin: 1em 0;
+}
+.cinema .progressbar select {
+  display: none;
+}
+.cinema .progressbar > a {
+  padding: 12px;
+  min-height: 44px;
+}
+.cinema .progressbar .dots a {
+  padding-block: 21px;
+}
+.cinema .progressbar {
+  height: 66px;
+}
+.cinema .progressbar .dots span {
+  height: 2px;
+}
+.cinema .progressbar .dots .on span {
+  height: 3px;
+}
+.cinema .layer .bg,
+.cinema .layer .photo-print {
+  transition: filter 0.25s;
+}
+.cinema .hiddenScene .layer {
+  pointer-events: none;
+}
+.cinema .studio .layer .bg {
+  clip-path: inset(0 0 0 51%);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .cinema[data-active]:not([data-flow])
+    section:not(.hiddenScene):not(.horizon)
+    .copy {
+    animation: arrive 0.32s ease-out;
+  }
+  .cinema[data-active]:not([data-flow])
+    section:not(.hiddenScene):not(.horizon)
+    .layer {
+    animation: develop 0.4s ease-out;
+  }
+  @keyframes arrive {
+    from {
+      translate: 0 9px;
+    }
+    to {
+      translate: 0;
+    }
+  }
+  @keyframes develop {
+    from {
+      opacity: 0.72;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+}
+@media (max-width: 900px), (pointer: coarse) {
+  .cinema .progressbar {
+    height: 56px;
+    padding: 0 4vw;
+    font-size: 14px;
+    letter-spacing: 0.02em;
+  }
+  .cinema .progressbar .dots {
+    display: none;
+  }
+  .cinema .progressbar select {
+    display: block;
+    width: 38%;
+    height: 44px;
+    pointer-events: auto;
+    background: #150f0a;
+    color: #ffdfa9;
+    font:
+      14px var(--font-lato),
+      sans-serif;
+    border: 1px solid #f9c88a55;
+    border-radius: 5px;
+    padding: 0 5px;
+    text-overflow: ellipsis;
+  }
+  .cinema .progressbar > a {
+    padding-inline: 4px;
+  }
+}
+@media (max-width: 760px), (max-aspect-ratio: 1/1) {
+  .cinema .credits {
+    font-size: 14px;
+    max-width: 100%;
+    margin: 8px 0;
+  }
+  .cinema .stage .links {
+    margin-top: 14px;
+  }
+  .cinema .stage .copy p {
+    margin: 10px 0;
+  }
+  .cinema .stage .bg {
+    height: 42svh;
+  }
+  .cinema .stage {
+    padding-top: 41svh;
+  }
+  .cinema .photo-print img {
+    object-fit: contain;
+  }
+}
+@media (max-height: 555px) and (orientation: landscape) {
+  .cinema section,
+  .cinema .horizon,
+  .cinema .stage,
+  .cinema .archive,
+  .cinema .index {
+    padding: 88px 5vw 36px;
+    min-height: 100svh;
+  }
+  .cinema section .copy {
+    width: 45vw;
+  }
+  .cinema section .copy .headline {
+    font-size: clamp(29px, 4.1vw, 44px);
+    margin: 10px 0;
+  }
+  .cinema section .copy p {
+    font-size: 16px;
+    max-width: 100%;
+    line-height: 1.32;
+    margin: 9px 0;
+  }
+  .cinema section .copy small {
+    font-size: 14px;
+    letter-spacing: 0.09em;
+  }
+  .cinema .copy .links,
+  .cinema .horizon .copy .links {
+    margin-top: 15px;
+    gap: 12px 18px;
+  }
+  .cinema .stage .bg {
+    width: 57%;
+    height: 100%;
+    left: auto;
+    top: 0;
+    object-position: left top;
+  }
+  .cinema .layer .photo-print {
+    top: 54%;
+    width: 38vw;
+    right: 6vw;
+    transform: translateY(-50%) rotate(-2deg);
+  }
+  .cinema .layer .photo-print img {
+    height: 50svh;
+  }
+  .cinema .motion .layer svg {
+    left: 50%;
+    width: 50vw;
+    top: 55%;
+    transform: translateY(-50%);
+    max-height: 76svh;
+  }
+  .cinema .layer .bg:not(.stage .bg) {
+    height: 100%;
+  }
+  .cinema .layer:after {
+    background: linear-gradient(90deg, #080604ef, transparent 75%);
+  }
+  .cinema .horizon .layer:after {
+    display: block;
+    background: linear-gradient(90deg, #080604ef, transparent 70%);
+  }
+  .cinema .layer .photo-print figcaption {
+    padding: 5px;
+    font-size: 15px;
+  }
+}
+body:has(.collection) .site-header {
+  background: linear-gradient(#080604f5, #08060480);
+  box-shadow: none;
+  border: none;
+}
+body:has(.collection) .header-cta {
+  background: none;
+  color: #ffdcaa;
+  box-shadow: none;
+}
+.collection {
+  color: #fff2df;
+  background: #0d0a08;
+  font-family: Georgia, serif;
+}
+.work-intro {
+  background:
+    linear-gradient(90deg, #0c0806e8, transparent 85%),
+    url("/light/ladakh.webp") 70% center/cover;
+  min-height: 65svh;
+  display: flex;
+  align-items: center;
+  padding: 130px 7vw 75px;
+}
+.collection small,
+.byline {
+  font:
+    14px/1.5 var(--font-lato),
+    sans-serif;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: #efc891;
+}
+.collection h1,
+.collection h2 {
+  font:
+    400 clamp(42px, 5.8vw, 105px)/1 Book,
+    Georgia,
+    serif;
+  letter-spacing: -0.03em;
+  margin: 20px 0;
+}
+.collection h2 {
+  font-size: clamp(33px, 3.45vw, 62px);
+}
+.collection p {
+  font: clamp(17px, 1.42vw, 23px)/1.57 Georgia;
+  color: #dfd4c8;
+  max-width: 46ch;
+}
+.collection a {
+  display: inline-block;
+  color: #ffca85;
+  margin: 18px 24px 0 0;
+  padding: 7px 0;
+  border-bottom: 1px solid #b89564;
+  font-size: 18px;
+}
+.collection a:hover {
+  color: white;
+}
+.work-body {
+  width: min(86%, 1250px);
+  margin: auto;
+  padding-bottom: 10vh;
+}
+.byline {
+  display: flex;
+  gap: 20px;
+  justify-content: space-between;
+  padding: 36px 0;
+  flex-wrap: wrap;
+  letter-spacing: 0.08em;
+}
+.collection article,
+.collection #projects {
+  border-top: 1px solid #ffce8f44;
+  padding: 6vw 0;
+}
+.collection article {
+  display: grid;
+  grid-template-columns: 40% 1fr;
+  gap: 7vw;
+  align-items: center;
+}
+.collection article img {
+  width: 100%;
+  aspect-ratio: 1.5;
+  object-fit: cover;
+}
+.projects {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  margin: 30px 0 10px;
+  gap: 2vw;
+}
+.projects > div {
+  padding: 3vw;
+  background: linear-gradient(145deg, #331e11, #160f0c);
+}
+.projects > div + div {
+  background: linear-gradient(145deg, #13283c, #0d121a);
+}
+.projects svg {
+  width: 100%;
+  margin-bottom: 32px;
+}
+@media (max-width: 740px) {
+  .work-intro {
+    padding: 150px 7vw 52px;
+    background-position: 69% center;
+  }
+  .collection article,
+  .projects,
+  .byline {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  .byline {
+    gap: 10px;
+  }
+  .collection article,
+  .collection #projects {
+    padding: 40px 0;
+  }
+  .projects > div {
+    padding: 24px;
+  }
+  .collection a {
+    font-size: 17px;
+  }
+}
+body:not([data-reading-theme="light"]) .article-shell .article-hero {
+  background:
+    radial-gradient(ellipse at 85% 0, #351d0c, transparent 64%), #100b08 !important;
+}
+body:not([data-reading-theme="light"])
+  .article-shell[data-ladakh]
+  .article-hero {
+  background:
+    linear-gradient(90deg, #090807ee, #07050499),
+    url(/light/ladakh.webp) center/cover !important;
+}
+body:not([data-reading-theme="light"]) .article-shell .article-body {
+  background: #0f0c09 !important;
+}
+body:not([data-reading-theme="light"]) .article-shell .prose-astro :is(p, li) {
+  color: #e8ded0;
+}
+.article-shell .article-hero h1,
+.article-shell .prose-astro h2 {
+  font-family: Book, Georgia, serif;
+  font-weight: 400;
+  text-wrap: balance;
+}
+.article-shell .article-hero h1 {
+  font-size: clamp(39px, 5vw, 74px);
+  line-height: 1.03;
+}
+.article-shell .prose-astro h2 {
+  font-size: clamp(32px, 3.1vw, 48px);
+  line-height: 1.12;
+}
+.article-shell .prose-astro > p {
+  font-family: Georgia, serif;
+  line-height: 1.78;
+}
+
+@media (max-height:555px) and (orientation:landscape) {
+  body:has(.cinema) .main-nav { height:58px }
+  .cinema .stage .layer .bg { top:50px; height:calc(100% - 50px) }
+  .cinema .prism .layer .bg { top:40px; height:calc(100% - 40px) }
+}
+.cinema .progressbar select:has(option:only-child),
+.cinema .progressbar .dots:has(a:only-child) {display:none}
+.cinema .progressbar select {max-width:220px}
+@media (max-width: 600px) {
+  .cinema .progressbar select {width:45%}
+}

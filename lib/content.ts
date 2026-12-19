@@ -347,7 +347,7 @@ export const lightChapters = {
       "id": "3",
       "label": "On stage",
       "title": "Hi, I’m Kshitij.",
-      "body": "I studied astrophysics. These days I explain physics in Hindi, test curious claims and build tools for people who ask questions.",
+      "body": "I studied astrophysics. Now I explain physics in Hindi and put curious claims to the test.",
       "links": [
         {
           "text": "Watch Astro Kshitij ↗",
@@ -481,7 +481,7 @@ export const lightChapters = {
       "links": [
         {
           "text": "What I build →",
-          "url": "/work"
+          "url": "/work#projects"
         }
       ],
       "style": "motion blue",
@@ -553,62 +553,6 @@ export const lightChapters = {
       "src": "/images/home/stats-audience.jpg"
     }
   ],
-  "Work": [
-    {
-      "id": "prism",
-      "label": "Selected work",
-      "title": "Physics in public.",
-      "body": "From a paper strip with a half twist to a question about the shape of time.",
-      "links": [
-        {
-          "text": "YouTube ↗",
-          "url": "https://www.youtube.com/@astrokshitij"
-        },
-        {
-          "text": "Instagram ↗",
-          "url": "https://www.instagram.com/astro.kshitij/"
-        },
-        {
-          "text": "Talks →",
-          "url": "/contact"
-        }
-      ],
-      "style": "prism",
-      "src": "/light/prism.webp"
-    },
-    {
-      "id": "sand",
-      "label": "Gravitation  /  Schematic",
-      "title": "How energetic can a collision get?",
-      "body": "My co-authors and I studied particle collisions near naked singularities.",
-      "links": [
-        {
-          "text": "Read the paper ↗",
-          "url": "https://www.sciencedirect.com/science/article/abs/pii/S2212686425002948"
-        }
-      ],
-      "style": "motion",
-      "src": ""
-    },
-    {
-      "id": "sand",
-      "label": "Products & AI",
-      "title": "What happens after the first click?",
-      "body": "BookMyForex is where I study growth. Next Orbit helps students explore physics. Axion is my experiment with a voice assistant for creators.",
-      "links": [
-        {
-          "text": "Product case studies ↗",
-          "url": "https://nextleap.app/portfolio/kshitij-pandey"
-        },
-        {
-          "text": "Get in touch →",
-          "url": "/contact"
-        }
-      ],
-      "style": "motion blue",
-      "src": ""
-    }
-  ],
   "Writing": [
     {
       "id": "claim",
@@ -662,3 +606,11 @@ export const lightChapters = {
     }
   ]
 } as const;
+
+export const selectedWork = {
+  intro:"A question can turn into a minute of video, a year of research or a tool I wish I’d had as a student.",
+  projects:[
+    {name:"Next Orbit",label:"Physics education",body:"Where can I study physics in India? I built a guide for comparing degrees, tracking admissions deadlines and finding talks.",url:"https://next-orbit-omega.vercel.app/",cta:"Explore Next Orbit"},
+    {name:"Axion",label:"Personal AI",body:"A voice note might hold a good idea and a promise to follow up. I’m experimenting with a WhatsApp assistant that can remember one and schedule the other.",url:"/contact",cta:"Ask me about Axion"}
+  ]
+};

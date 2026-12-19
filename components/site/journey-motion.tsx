@@ -14,6 +14,7 @@ export function JourneyMotion({
     const bar = ref.current!,
       root = bar.parentElement!;
     const sections = Array.from(root.querySelectorAll("section"));
+    const short = matchMedia("(max-height: 555px)");
     const media = matchMedia("(prefers-reduced-motion: reduce)");
     let frame = 0;
     function paint() {
@@ -23,22 +24,29 @@ export function JourneyMotion({
       const active = boxes.findIndex(
         (b) => b.top <= h * 0.5 && b.bottom > h * 0.5,
       );
-      bar.hidden = active < 0;
+      // Keep one complete scene readable even when a finger stops mid-swipe.
+      // Let long sections scroll naturally before and after the pinned area.
+      const pinned = !short.matches && !media.matches;
+      root.toggleAttribute("data-flow", !pinned);
+      bar.hidden = active < 0 || short.matches;
       if (active >= 0) setCurrent(active);
       sections.forEach((s, i) => {
         const b = boxes[i];
-        const r = (Math.max(0, b.top) + Math.min(0, b.bottom - h)) / h;
-        const shown = Math.abs(r) < 1;
-        s.classList.toggle("hiddenScene", !shown);
-        s.inert = !shown || Math.abs(r) > 0.54;
-        if (!shown) return;
-        const f = media.matches ? 1 : clamp(1.04 - r * 1.25);
-        s.style.setProperty("--r", String(media.matches ? 0 : r));
-        s.style.setProperty(
-          "--v",
-          String(r < 0 ? clamp(1 + (r + 0.55) * 2.23) : 1 - r * r),
-        );
-        s.style.setProperty("--t", String(clamp(1.24 - Math.abs(r) * 2.2)));
+        const hidden = pinned && i !== active;
+        s.classList.toggle("hiddenScene", hidden);
+        s.inert = hidden;
+        if (hidden) return;
+        const delta = pinned
+          ? Math.max(0, b.top) + Math.min(0, b.bottom - h)
+          : 0;
+        const r = delta / h;
+        const f = pinned ? clamp(1.04 - r * 2) : 1;
+        s.style.setProperty("--r", String(r));
+        const shift =
+          (i === 0 && delta > 0) || (i === sections.length - 1 && delta < 0)
+            ? 0
+            : -delta;
+        s.style.setProperty("--shift", shift + "px");
         s.style.setProperty("--beam", String(f));
         s.querySelectorAll<SVGPathElement>(".path").forEach((path) => {
           const pt = path.getPointAtLength(path.getTotalLength() * f);
@@ -77,6 +85,22 @@ export function JourneyMotion({
       <span>
         {page} / {String(current + 1).padStart(2, "0")}
       </span>
+      <select
+        aria-label="Choose a chapter"
+        value={current}
+        onChange={(e) => {
+          const target = href(Number(e.target.value));
+          if (location.hash === target)
+            document.querySelector(target)?.scrollIntoView();
+          else location.hash = target;
+        }}
+      >
+        {labels.map((label, i) => (
+          <option value={i} key={label}>
+            {i + 1}. {label}
+          </option>
+        ))}
+      </select>
       <div className="dots">
         {labels.map((label, i) => (
           <a

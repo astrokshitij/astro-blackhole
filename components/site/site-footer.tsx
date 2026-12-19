@@ -4,6 +4,7 @@ import { SocialLinks } from "./social-links";
 
 const SITEMAP = [
   { label: "Home", href: "/" },
+  { label: "Work", href: "/work" },
   { label: "About", href: "/about" },
   { label: "Writing", href: "/blog" },
   { label: "Contact", href: "/contact" },

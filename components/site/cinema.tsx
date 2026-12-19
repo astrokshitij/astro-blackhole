@@ -5,7 +5,7 @@ function Diagram({ blue }: { blue: boolean }) {
   return (
     <svg viewBox="0 0 600 600" aria-hidden="true">
       <defs>
-        <radialGradient id="glow">
+        <radialGradient id={blue ? "project-glow" : "glow"}>
           <stop stopColor="#fff6d0" />
           <stop offset=".15" stopColor="#ffbc5a" stopOpacity=".86" />
           <stop offset="1" stopColor="#ff8710" stopOpacity="0" />
@@ -32,11 +32,10 @@ function Diagram({ blue }: { blue: boolean }) {
               [
                 [154, 159, "NEXT ORBIT"],
                 [477, 225, "AXION"],
-                [301, 490, "BOOKMYFOREX"],
               ] as const
             ).map(([x, y, t]) => (
               <g key={t} stroke="none">
-                <circle cx={x} cy={y} r="16" fill="url(#glow)" />
+                <circle cx={x} cy={y} r="16" fill="url(#project-glow)" />
                 <text x={x} y={y - 21} textAnchor="middle">
                   {t}
                 </text>
@@ -101,7 +100,7 @@ function Diagram({ blue }: { blue: boolean }) {
 export function Cinema({ page }: { page: keyof typeof lightChapters }) {
   const chapters = lightChapters[page];
   return (
-    <div className="cinema">
+    <div className="cinema" data-page={page}>
       {chapters.map((s, i) => {
         const Title = i ? "h2" : "h1";
         const [first, second] = s.title.split("<br>");
@@ -115,7 +114,11 @@ export function Cinema({ page }: { page: keyof typeof lightChapters }) {
             <div className="layer">
               {archive ? (
                 <figure className="photo-print">
-                  <img alt={s.label} src={s.src} />
+                  <img
+                    alt={s.caption}
+                    src={s.src}
+                    loading={i > 1 ? "lazy" : "eager"}
+                  />
                   <figcaption>{s.caption}</figcaption>
                 </figure>
               ) : s.style.startsWith("motion") ? (
@@ -123,10 +126,11 @@ export function Cinema({ page }: { page: keyof typeof lightChapters }) {
               ) : (
                 <>
                   {s.id === "prism" && (
-                    <img className="bg dim" alt="" src={s.src} />
+                    <img className="bg dim" alt="" loading="lazy" src={s.src} />
                   )}
                   <img
                     className="bg"
+                    loading={i > 1 ? "lazy" : "eager"}
                     fetchPriority={i === 0 ? "high" : "low"}
                     alt={
                       s.style === "stage"
@@ -151,6 +155,11 @@ export function Cinema({ page }: { page: keyof typeof lightChapters }) {
                 )}
               </Title>
               {s.body && <p>{s.body}</p>}
+              {s.style === "stage" && (
+                <div className="credits">
+                  100+ talks · TEDx speaker · Perimeter SciComm Collider
+                </div>
+              )}
               {s.id === "studio" && (
                 <div className="bars" aria-hidden="true">
                   {Array.from({ length: 42 }, (_, k) => (
