@@ -93,7 +93,7 @@ export function SiteHeader() {
       >
         <div className="mobile-menu-top">
           <Link href="/" className="wordmark" onClick={() => setOpen(false)}>
-            {SITE.name}
+            <span className="brand-orbit" aria-hidden="true" />{SITE.name}
           </Link>
           <button
             className="menu-close focus:outline-none focus-visible:outline-2 focus-visible:outline-[#f0b545] rounded-full"
@@ -105,14 +105,13 @@ export function SiteHeader() {
         </div>
         <nav aria-label="Mobile">
           <ul>
-            {NAV.map((item, i) => (
+            {NAV.map((item) => (
               <li key={item.href}>
                 <Link
                   href={item.href}
                   onClick={() => setOpen(false)}
                   aria-current={active(item.href) ? "page" : undefined}
                 >
-                  <span>0{i + 1}</span>
                   {item.label}
                   <span aria-hidden="true">↗</span>
                 </Link>

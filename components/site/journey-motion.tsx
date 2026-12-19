@@ -3,9 +3,11 @@ import { useEffect, useRef, useState } from "react";
 export function JourneyMotion({
   page,
   labels,
+  ids,
 }: {
   page: string;
   labels: string[];
+  ids: string[];
 }) {
   const ref = useRef<HTMLDivElement>(null);
   const [current, setCurrent] = useState(0);
@@ -14,7 +16,7 @@ export function JourneyMotion({
     const bar = ref.current!;
     const root = bar.parentElement!;
     const sections = Array.from(root.querySelectorAll("section"));
-    const short = matchMedia("(max-height: 555px)");
+    const compact = matchMedia("(max-width: 639px), (min-width: 1024px)");
     let tracker: IntersectionObserver | undefined;
     let visual: IntersectionObserver | undefined;
     const reduce = matchMedia("(prefers-reduced-motion: reduce)");
@@ -29,10 +31,18 @@ export function JourneyMotion({
           const box = section.getBoundingClientRect();
           return box.top <= mid && box.bottom > mid;
         });
-        bar.hidden = index < 0 || short.matches;
+        // The toolbar must never cover the article, enquiry form or footer.
+        const end = root.getBoundingClientRect().bottom;
+        bar.hidden = index < 0 || (!compact.matches && end < innerHeight - 4);
         if (index >= 0) setCurrent(index);
       }, { rootMargin: `-${edge}px 0px` });
       sections.forEach(section => tracker!.observe(section));
+    }
+    function onScroll() {
+      const end = root.getBoundingClientRect().bottom;
+      const threshold = compact.matches ? innerHeight / 2 : innerHeight - 4;
+      const hide = end < threshold;
+      if (bar.hidden !== hide) bar.hidden = hide;
     }
     function syncMotion() {
       let saved = false;
@@ -52,11 +62,13 @@ export function JourneyMotion({
     });
     sections.forEach(section => visual!.observe(section));
     window.addEventListener("resize", configure);
+    window.addEventListener("scroll", onScroll, { passive: true });
     reduce.addEventListener("change", syncMotion);
     return () => {
       tracker?.disconnect();
       visual?.disconnect();
       window.removeEventListener("resize", configure);
+      window.removeEventListener("scroll", onScroll);
       reduce.removeEventListener("change", syncMotion);
     };
   }, []);
@@ -69,8 +81,7 @@ export function JourneyMotion({
     setPaused(stop);
   }
 
-  const href = (i: number) =>
-    page === "Home" && i === 9 ? "#work" : "#chapter-" + (i + 1);
+  const href = (i: number) => "#" + ids[i];
   const end = current === labels.length - 1;
   const more = ["About", "Contact", "Writing"].includes(page);
   return (
@@ -88,7 +99,7 @@ export function JourneyMotion({
         </button>}
       </div>
       <label className="chapter-picker">
-        <span>Chapters</span>
+        <span><span className="chapter-wide">Chapters</span><span className="chapter-small">{String(current + 1).padStart(2, "0")}/{String(labels.length).padStart(2, "0")}</span></span>
         <select
           aria-label="Choose a chapter"
           value={current}

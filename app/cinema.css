@@ -1626,3 +1626,284 @@ body:not([data-reading-theme="light"]) .article-shell .prose-astro :is(p, li) {
 .cinema[data-flow] { isolation: auto }
 .cinema[data-flow] section { isolation: isolate }
 .cinema[data-flow] .progressbar { z-index: 40 }
+
+/* Still light — final reading layout. Native scrolling; no scroll interception. */
+body:not([data-reading-theme="light"]) .site-header {
+  background: linear-gradient(180deg, #090706fa 0%, #090706e8 72%, #090706a6);
+  border: 0;
+  box-shadow: none;
+  backdrop-filter: none;
+}
+body:not([data-reading-theme="light"]) .main-nav { height: 72px }
+body:not([data-reading-theme="light"]) .wordmark {
+  color: #f5e9d8; font-size: 14px; font-weight: 400; letter-spacing: .19em;
+}
+body:not([data-reading-theme="light"]) .desktop-nav a:not(.header-cta),
+body:not([data-reading-theme="light"]) .desktop-nav .header-cta {
+  font: 400 15px var(--font-lato), sans-serif;
+  color: #eedfd0; background: transparent; border: 0; box-shadow: none;
+  min-height: 44px; align-self: center; padding: 0 2px;
+}
+body:not([data-reading-theme="light"]) .desktop-nav a:hover,
+body:not([data-reading-theme="light"]) .desktop-nav a[aria-current] { color: #ffce8b }
+.mobile-menu, .mobile-menu::backdrop { background: #0c0907; color: #fff2df }
+.mobile-menu nav a {
+  font: 400 35px/1.2 Book, Georgia, serif; color: #eee0cc;
+  border-color: #a3865f45; padding: 18px 0;
+}
+.mobile-menu nav a[aria-current] { color: #efbf82 }
+.mobile-menu .wordmark { font: 400 14px var(--font-lato), sans-serif; letter-spacing: .19em }
+.mobile-menu .menu-close { color: #f1d7b1 }
+body:not([data-reading-theme="light"]) footer { background: #0d0a08 !important; color: #e9d9c4 }
+
+.cinema[data-flow] { animation: none; background: #0a0806 }
+.cinema[data-flow] section {
+  min-height: 88svh; background: #0a0806; padding: 90px 7vw 64px;
+  scroll-margin-top: 64px;
+}
+.cinema[data-flow] .horizon { min-height: 100svh; scroll-margin-top: 0; padding-bottom: 12svh }
+.cinema[data-flow] .horizon .headline { margin-bottom: 20px }
+.cinema[data-flow] .horizon .copy p {
+  color: #ead5b8; font: 400 clamp(17px, 1.5vw, 24px)/1.45 Georgia, serif;
+  margin: 0; max-width: 46ch;
+}
+.cinema[data-flow] .horizon .copy .links { margin-top: 11svh }
+.cinema[data-flow] .copy small { color: #e6bd8b; font-family: var(--font-lato), sans-serif; font-size: 14px }
+.cinema[data-flow] .copy .headline { color: #fff1df; font-weight: 400; line-height: 1.05 }
+.cinema[data-flow] .copy p { color: #e6dbcb; line-height: 1.5 }
+.cinema[data-flow] .copy .links { gap: 8px 22px; margin-top: 22px }
+.cinema[data-flow] .copy .links a {
+  display: inline-flex; align-items: center; min-height: 44px;
+  font-family: Georgia, serif; border-color: #b79667;
+}
+.cinema[data-flow] .stage .bg {
+  object-position: center 19%; mask-image: linear-gradient(90deg, transparent, black 23%);
+}
+.cinema[data-flow] .stage .layer:after {
+  background: linear-gradient(90deg, #0a0806 24%, transparent 59%);
+}
+.cinema[data-flow] .builder .layer {
+  background: radial-gradient(ellipse at 74% 48%, #1b1d20, #0a0806 64%);
+}
+.cinema[data-flow] .builder .bg {
+  inset: 2% 0 2% auto; width: 60%; height: 96%; object-fit: contain; object-position: center;
+  mask-image: radial-gradient(ellipse at 55% 50%, #000 45%, transparent 77%);
+}
+.cinema[data-flow] .builder .copy { width: 43vw }
+.cinema[data-flow] .builder .layer:after {
+  background: linear-gradient(90deg, #0a0806 24%, transparent 61%);
+}
+.cinema[data-flow] .motion .particle {
+  display: block; offset-distance: 0%; opacity: 0;
+  animation: particle-approach 10s linear infinite;
+}
+.cinema[data-flow] .motion .flash {
+  opacity: .48; animation: collision-light 10s ease-in-out infinite;
+}
+@keyframes particle-approach {
+  0%, 8% { offset-distance: 0%; opacity: 0 }
+  17% { opacity: .85 }
+  66% { offset-distance: 100%; opacity: .94 }
+  68%, 100% { offset-distance: 100%; opacity: 0 }
+}
+@keyframes collision-light {
+  0%, 60%, 100% { opacity: .42 }
+  68% { opacity: .92 }
+  83% { opacity: .46 }
+}
+.cinema[data-active] section:not([data-on-screen]) :is(.particle,.flash) { animation-play-state: paused }
+.cinema[data-motion-paused] .particle { visibility: hidden }
+.cinema[data-motion-paused] .flash { animation: none; opacity: .48 }
+.cinema .chapter-small { display: none }
+.cinema[data-flow] .progressbar { height: 56px; z-index: 48 }
+.cinema[data-flow] .progressbar[hidden] { display: none }
+.cinema[data-flow] .progressbar .dots a { padding-inline: 6px; min-width: 24px }
+.cinema[data-flow] .photo-print {
+  transform: translateY(-50%) rotate(-1deg); padding: 7px 7px 0;
+  box-shadow: 0 16px 52px #0009; background: #d8c9ad;
+}
+.cinema[data-flow] .photo-print figcaption { color: #49331d; font-size: 15px }
+.cinema[data-flow] section .layer { animation: none; translate: none }
+@media (min-width:761px) and (min-aspect-ratio:1.001) {
+  .cinema[data-flow] section:not(.horizon) .layer {
+    mask-image: linear-gradient(transparent, #000 3%, #000 97%, transparent);
+    animation: none; translate: none;
+  }
+  .cinema[data-flow] .horizon .layer { mask-image: linear-gradient(#000 95%, transparent) !important }
+  .cinema[data-flow] .stage .bg { width: 64%; height: 100%; top: 0 }
+  .cinema[data-flow] .horizon .copy .links { margin-top: 10svh }
+}
+@media (min-height:556px) and (max-width:760px),
+       (min-height:556px) and (max-aspect-ratio:1/1) {
+  .cinema[data-flow] section:not(.horizon) {
+    min-height: 0; padding: 42svh 7vw 38px; align-items: start;
+    background: #0a0806; scroll-margin-top: 64px;
+  }
+  .cinema[data-flow] section:not(.horizon) .layer {
+    animation: none; translate: none;
+    mask-image: linear-gradient(transparent, #000 3svh, #000 37svh, transparent 47svh);
+  }
+  .cinema[data-flow] section:not(.horizon) .layer .bg {
+    top: 0; height: 47svh; object-position: 75% center;
+    mask-image: none; clip-path: none;
+  }
+  .cinema[data-flow] section:not(.horizon) .layer:after {
+    background: linear-gradient(transparent 18svh, #0a080600 33svh, #0a0806 46svh);
+  }
+  .cinema[data-flow] section.horizon {
+    padding: 17svh 7vw 5svh; min-height: 88svh; align-items: start;
+  }
+  .cinema[data-flow] .horizon .layer { mask-image: linear-gradient(#000 90%,transparent) }
+  .cinema[data-flow] .horizon .bg { height: 88svh; object-position: 69% center }
+  .cinema[data-flow] .horizon .headline { font-size: clamp(35px, 10vw, 60px); margin: 14px 0 8px }
+  .cinema[data-flow] .horizon .copy p { font-size: 17px; max-width: 28ch; color: #ead5b8 }
+  .cinema[data-flow] .horizon .copy .links { margin-top: 25svh; gap: 18px }
+  .cinema[data-flow] section.stage { padding-top: calc(38svh + 68px) }
+  .cinema[data-flow] section.stage .layer .bg {
+    top: 68px; height: 36svh; width: 100%; object-position: left top;
+  }
+  .cinema[data-flow] section.stage .layer { mask-image: linear-gradient(transparent 1px,#000 68px,#000 calc(31svh + 68px),transparent calc(41svh + 68px)) }
+  .cinema[data-flow] section.stage .layer:after { background: linear-gradient(transparent calc(21svh + 68px),#0a0806 calc(39svh + 68px)) }
+  .cinema[data-flow] .motion .layer { background: radial-gradient(ellipse at 50% 22%, #392416, #0a0806 43%) }
+  .cinema[data-flow] .motion .layer svg { top: 22svh; width: min(94vw, 39svh) }
+  .cinema[data-flow] .motion .layer:after { display: none }
+  .cinema[data-flow] .builder .layer { background: #0a0806 }
+  .cinema[data-flow] .builder .layer .bg {
+    width: 100%; height: 42svh; inset: 0; object-position:center; object-fit:contain;
+    mask-image: radial-gradient(ellipse, #000 53%, transparent 82%);
+  }
+  .cinema[data-flow] .builder .copy { width:100% }
+  .cinema[data-flow] section.archive { padding-top: 39svh }
+  .cinema[data-flow] .archive .layer .photo-print {
+    top: 3svh; width: 78%; right: 11%; transform: rotate(-1deg);
+  }
+  .cinema[data-flow] .archive .photo-print img { height: 30svh; object-fit: contain }
+  .cinema[data-flow] .archive .layer { mask-image: none }
+  .cinema[data-flow] section.index { padding-top: 32svh }
+  .cinema[data-flow] .index .layer .bg { height: 35svh }
+  .cinema[data-flow] .index .layer:after { background: linear-gradient(transparent 15svh,#0a0806 35svh) }
+  .cinema[data-flow] .copy .headline { font-size: clamp(35px, 10vw, 55px); margin: 12px 0 10px }
+  .cinema[data-flow] .copy p { font: 400 17px/1.52 Georgia, serif; margin: 8px 0 }
+  .cinema[data-flow] .copy .links { margin-top: 10px; gap: 0 18px }
+  .cinema[data-flow] .copy .links a { font-size: 16px }
+  .cinema[data-flow] section:last-of-type { padding-bottom: 44px }
+  .cinema[data-flow] .credits { margin: 10px 0 0; font-size: 14px }
+  .cinema[data-flow] .index .archive-links { margin-top: 15px }
+}
+@media (max-width:639px) {
+  body:has(.cinema[data-flow]) .site-header { padding-bottom: 0; pointer-events: auto }
+  body:not([data-reading-theme="light"]) .main-nav { height: 60px; gap: 8px }
+  body:not([data-reading-theme="light"]) .wordmark {
+    font-size: 12px; letter-spacing: .105em; gap: 7px;
+  }
+  .wordmark .brand-orbit { width: 19px; height: 19px }
+  /* Compact motion and chapter controls live within the header, never on top of the reading area. */
+  .cinema[data-flow] .progressbar {
+    top: 8px; bottom: auto; left: auto; right: 70px;
+    gap: 1px; height: 44px; width: auto; padding: 0;
+    background: transparent; z-index: 51; justify-content: end;
+    letter-spacing: 0; font-size: 14px;
+  }
+  .cinema[data-flow] .progressbar .chapter-count > span,
+  .cinema[data-flow] .progressbar > a,
+  .cinema[data-flow] .progressbar .chapter-wide { display: none }
+  .cinema[data-flow] .progressbar .chapter-small { display: inline }
+  .cinema[data-flow] .progressbar .chapter-picker { min-width: 48px; padding: 0 3px; height: 44px }
+  .cinema[data-flow] .progressbar .chapter-picker > span { font: 14px var(--font-lato), sans-serif; color: #e8c69a }
+  .cinema[data-flow] .progressbar .chapter-picker > span::after { margin-left: 4px; width: 5px; height: 5px }
+  .cinema[data-flow] .progressbar .ambient-toggle { width: 44px; flex: 0 0 44px }
+  .cinema[data-flow] .progressbar .chapter-count:empty { display: none }
+}
+@media (max-height:555px) and (orientation:landscape) {
+  .cinema[data-flow] .progressbar { display: flex; bottom: 0; height: 44px }
+  .cinema[data-flow] section { min-height: 100svh; padding: 92px 6vw 60px }
+  .cinema[data-flow] .horizon { padding-bottom: 64px }
+  .cinema[data-flow] .horizon .copy .links { margin-top: 15px }
+}
+@media (prefers-reduced-motion:reduce) {
+  .cinema[data-flow] .motion .particle { display: none }
+}
+@supports (animation-timeline: view()) {
+  /* Only a very small composited depth change, without moving copy or shifting layout. */
+  @media (prefers-reduced-motion:no-preference) {
+    .cinema[data-flow]:not([data-motion-paused]) section:is(.prism,.ladakh,.claim,.chai) .layer {
+      animation: still-depth linear both;
+      animation-timeline: view();
+      animation-range: entry 0% exit 100%;
+    }
+    @keyframes still-depth {
+      from { transform: translateY(-5px) }
+      to { transform: translateY(5px) }
+    }
+  }
+}
+
+.work-intro {
+  background: linear-gradient(90deg, #0a0806f2 4%, #0a0806c4 38%, transparent 75%),
+    url("/light/studio.webp") 69% center/cover;
+}
+.collection, .work-body { background-color: #0d0a08 }
+.projects > div, .projects > div + div {
+  background: #15110e; border: 1px solid #b1905c3d; border-radius: 2px;
+}
+.projects > div + div svg { color: #b5c6d6 }
+.enquiry-form {
+  background: #17110d; border-color: #aa865739; border-radius: 4px; box-shadow: none;
+}
+.enquiry-form label { color: #e8d6c0; font-weight: 400 }
+.enquiry-form :is(input,textarea,select) { background: #100c09; border-color: #b8996b55; border-radius: 2px; color: #f6e8d6 }
+.enquiry-form :is(input,textarea,select):focus-visible { outline: 2px solid #e4b16d; outline-offset: 2px }
+.enquiry-form .form-note, .contact-reason p { color: #c3b2a0 }
+.enquiry-form button {
+  background: #e4bd84; border-radius: 2px; color: #17100a; box-shadow: none;
+}
+.contact-email { color: #f3d09b; font-weight: 400; border-color: #af8c5c }
+@media (max-width: 740px) {
+  .work-intro {
+    min-height: 0; padding: 42svh 7vw 40px;
+    background: linear-gradient(180deg, transparent 5%, #0a080640 25%, #0d0a08 43svh),
+      url("/light/studio.webp") right top / auto 46svh no-repeat, #0d0a08;
+  }
+  .collection h1 { margin: 12px 0 }
+  .collection p { font: 400 17px/1.52 Georgia, serif }
+  .collection a { min-height: 44px }
+}
+
+@media (min-width:1024px) {
+  .cinema[data-flow] .progressbar {
+    top: 14px; bottom: auto; left: 50%; right: auto;
+    transform: translateX(-50%); width: auto; height: 44px;
+    padding: 0; gap: 2px; background: transparent; z-index: 51;
+    letter-spacing: 0;
+  }
+  .cinema[data-flow] .progressbar .chapter-count > span,
+  .cinema[data-flow] .progressbar .dots,
+  .cinema[data-flow] .progressbar > a { display: none }
+  .cinema[data-flow] .progressbar .chapter-count:empty { display: none }
+  .cinema[data-flow] .progressbar .chapter-picker {
+    display: grid; position: relative; place-items: center;
+    padding: 0 4px; height: 44px; min-width: 56px;
+  }
+  .cinema[data-flow] .chapter-picker:has(option:only-child) { display: none }
+  .cinema[data-flow] .chapter-picker > span {
+    display: block; color: #e8c69a; font: 14px var(--font-lato), sans-serif;
+  }
+  .cinema[data-flow] .chapter-wide { display: none }
+  .cinema[data-flow] .chapter-small { display: inline }
+  .cinema[data-flow] .chapter-picker > span::after {
+    content: ""; display: inline-block; width: 5px; height: 5px;
+    margin: 0 0 3px 5px; border: solid currentColor; border-width: 0 1px 1px 0;
+    transform: rotate(45deg);
+  }
+  .cinema[data-flow] .chapter-picker:focus-within { outline: 1px solid currentColor }
+  .cinema[data-flow] .progressbar .chapter-picker select {
+    display: block; position: absolute; inset: 0; opacity: 0;
+    width: 100%; height: 100%; font-size: 16px; pointer-events: auto; cursor: pointer;
+  }
+  .cinema[data-flow] .progressbar .ambient-toggle { width: 44px; flex: 0 0 44px }
+}
+
+@media (max-width:359px) and (min-height:556px) {
+  .cinema[data-flow] section.horizon { padding-top: 12svh }
+  .cinema[data-flow] .horizon .copy p { text-shadow: 0 1px 5px #090706 }
+}

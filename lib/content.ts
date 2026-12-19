@@ -329,7 +329,7 @@ export const lightChapters = {
       "id": "horizon",
       "label": "Kshitij Pandey",
       "title": "Kshitij means horizon.<br><em>Welcome to mine.</em>",
-      "body": "",
+      "body": "Physics, storytelling, and things worth building.",
       "links": [
         {
           "text": "My story ↓",
@@ -360,21 +360,6 @@ export const lightChapters = {
       ],
       "style": "stage",
       "src": "/images/home/tedx/3.jpg"
-    },
-    {
-      "id": "9th-class-exhibition",
-      "label": "Class 9",
-      "title": "Time travel, on a school table.",
-      "body": "I wanted someone else to find wormholes as fascinating as I did.",
-      "links": [
-        {
-          "text": "The story so far →",
-          "url": "/about"
-        }
-      ],
-      "style": "archive",
-      "caption": "School science exhibition · Class 9",
-      "src": "/images/story/9th-class-exhibition.jpg"
     },
     {
       "id": "sand",
@@ -408,7 +393,7 @@ export const lightChapters = {
       "id": "prism",
       "label": "Astro Kshitij",
       "title": "Can you see it yet?",
-      "body": "Sometimes a minute on camera is enough. Sometimes the question needs an entire film.",
+      "body": "I explain physics in Hindi. A good explanation lets you see the idea before you have to name it.",
       "links": [
         {
           "text": "Short experiments ↗",
@@ -421,24 +406,6 @@ export const lightChapters = {
       ],
       "style": "prism",
       "src": "/light/prism.webp"
-    },
-    {
-      "id": "studio",
-      "label": "Behind the camera",
-      "title": "How would I explain this in Hindi?",
-      "body": "I try the explanation out loud. That’s usually where I find the gaps.",
-      "links": [
-        {
-          "text": "Watch on YouTube ↗",
-          "url": "https://www.youtube.com/@astrokshitij"
-        },
-        {
-          "text": "Reels ↗",
-          "url": "https://www.instagram.com/astro.kshitij/"
-        }
-      ],
-      "style": "studio",
-      "src": "/light/studio.webp"
     },
     {
       "id": "claim",
@@ -459,33 +426,18 @@ export const lightChapters = {
       "src": "/light/claim.webp"
     },
     {
-      "id": "msc-research",
-      "label": "Building",
-      "title": "Why did they stop here?",
-      "body": "At BookMyForex, I study where people leave an order unfinished and test ways to help them finish it.",
-      "links": [
-        {
-          "text": "Explore my work →",
-          "url": "/work"
-        }
-      ],
-      "style": "archive",
-      "caption": "From my research years",
-      "src": "/images/story/msc-research.jpg"
-    },
-    {
-      "id": "sand",
+      "id": "builder",
       "label": "Products & AI",
-      "title": "So I built it.",
-      "body": "Next Orbit helps students explore physics. Axion is my experiment with a voice assistant for creators.",
+      "title": "Curiosity becomes a tool.",
+      "body": "Next Orbit helps students find their path in physics. Axion explores what a voice-first AI assistant can do.",
       "links": [
         {
           "text": "What I build →",
           "url": "/work#projects"
         }
       ],
-      "style": "motion blue",
-      "src": ""
+      "style": "builder",
+      "src": "/images/work-product-wireframe.webp"
     },
     {
       "id": "chai",
@@ -504,7 +456,7 @@ export const lightChapters = {
   ],
   "About": [
     {
-      "id": "telescope",
+      "id": "9th-class-exhibition",
       "label": "About  /  Kshitij Pandey",
       "title": "I failed Class 6.",
       "body": "Three years later, I was representing my school at a science exhibition. Physics had a way of keeping my attention.",
@@ -515,8 +467,8 @@ export const lightChapters = {
         }
       ],
       "style": "archive",
-      "caption": "Still looking up",
-      "src": "/images/story/telescope.jpg"
+      "caption": "School science exhibition · Class 9",
+      "src": "/images/story/9th-class-exhibition.jpg"
     },
     {
       "id": "msc-poster",

@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from "react";
 
-export type AmbientKind = "horizon" | "ladakh" | "chai";
+export type AmbientKind = "horizon" | "ladakh" | "chai" | "prism";
 type Bounds = readonly [number, number, number, number];
 
 // Image coordinates are calibrated to the original 800 × 450 composition.
@@ -11,6 +11,7 @@ const bounds: Record<AmbientKind, Bounds> = {
   horizon: [444, 194, 300, 114],
   ladakh: [330, 81, 466, 105],
   chai: [451, 129, 177, 113],
+  prism: [392, 181, 408, 60],
 };
 const TAU = Math.PI * 2;
 
@@ -55,6 +56,34 @@ function bird(g: CanvasRenderingContext2D, t: number) {
   g.restore();
 }
 
+// Gently amplify the actual photographed refraction, preserving the
+// spectrum and position of the light. The feathered patch never moves the glass.
+function makePrism(image: HTMLImageElement) {
+  const [x,y,w,h] = bounds.prism;
+  const layer = document.createElement("canvas");
+  layer.width = w * 2; layer.height = h * 2;
+  const c = layer.getContext("2d")!;
+  const sx = image.naturalWidth / 800, sy = image.naturalHeight / 450;
+  c.drawImage(image, x*sx, y*sy, w*sx, h*sy, 0,0,w*2,h*2);
+  c.globalCompositeOperation = "destination-in";
+  const gradient = c.createLinearGradient(0,0,0,h*2);
+  gradient.addColorStop(0,"transparent");
+  gradient.addColorStop(.32,"#000");
+  gradient.addColorStop(.66,"#000");
+  gradient.addColorStop(1,"transparent");
+  c.fillStyle = gradient; c.fillRect(0,0,w*2,h*2);
+  const side = c.createLinearGradient(0,0,w*2,0);
+  side.addColorStop(0,"transparent"); side.addColorStop(.3,"#000"); side.addColorStop(1,"#000");
+  c.fillStyle=side; c.fillRect(0,0,w*2,h*2);
+  return (target: CanvasRenderingContext2D, t: number) => {
+    target.save();
+    target.globalCompositeOperation = "lighter";
+    target.globalAlpha = .025 + .13 * (.5 - .5*Math.cos(t * TAU / 9));
+    target.drawImage(layer, x,y,w,h);
+    target.restore();
+  };
+}
+
 // Move the real photographed steam instead of overlaying a second, unrelated
 // smoke plume. Elliptical feathering leaves the chair, cups and rim still.
 function makeSteam(image: HTMLImageElement) {
@@ -90,9 +119,9 @@ function makeSteam(image: HTMLImageElement) {
       for (let row = 0; row < h * scale; row += 2) {
         const v = row / (h * scale);
         const envelope = Math.sin(Math.PI * v);
-        const wave = t * 1.35 + v * 9 + phase;
-        const dx = envelope * (2.8 * Math.sin(wave) + 1.2 * Math.sin(wave * 0.67));
-        const dy = envelope * 1.2 * Math.cos(wave * 0.91);
+        const wave = t * 2.2 + v * 12 + phase;
+        const dx = envelope * (4.4 * Math.sin(wave) + 1.8 * Math.sin(wave * 0.67));
+        const dy = envelope * (3.1 * Math.cos(wave * 0.91) + 1.4 * Math.sin(t * 1.1 + v*19));
         context.drawImage(
           image, (x + dx) * sx, (y + row / scale + dy) * sy, w * sx, 2 / scale * sy,
           0, row, w * scale, 2,
@@ -102,6 +131,21 @@ function makeSteam(image: HTMLImageElement) {
       context.drawImage(mask, 0, 0);
       context.globalCompositeOperation = "source-over";
       target.drawImage(canvas, x, y, w, h);
+      // A faint moving highlight rides upward through the original translucent
+      // vapor. It expands and fades near the top, without shifting the cup.
+      const age = ((t * .16 + phase * .13) % 1);
+      const py = y + h*(.89-age*.78);
+      const px = x + w*(.51 + .13*Math.sin(age*8+phase));
+      target.save();
+      target.translate(px,py);
+      const spread = 3 + age*7;
+      target.scale(spread, 5 + age*8);
+      const light = target.createRadialGradient(0,0,0,0,0,1);
+      light.addColorStop(0,`rgba(234,181,117,${.075 * Math.sin(age*Math.PI)})`);
+      light.addColorStop(1,"transparent");
+      target.fillStyle=light;
+      target.fillRect(-1,-1,2,2);
+      target.restore();
     }
   };
 }
@@ -120,11 +164,13 @@ export function AmbientPhoto({ kind }: { kind: AmbientKind }) {
     const reduce = matchMedia("(prefers-reduced-motion: reduce)");
     let visible = false, ready = false, frame = 0, last = 0, t = kind === "ladakh" ? 3 : 0;
     let drawSteam: ReturnType<typeof makeSteam> | undefined;
+    let drawPrism: ReturnType<typeof makePrism> | undefined;
 
     function render() {
       g.clearRect(left, top, width, height);
       if (kind === "horizon") light(g, t);
       else if (kind === "ladakh") bird(g, t);
+      else if (kind === "prism") drawPrism?.(g,t);
       else drawSteam?.(g, t);
     }
     function layout() {
@@ -145,6 +191,7 @@ export function AmbientPhoto({ kind }: { kind: AmbientKind }) {
       g.setTransform(canvas.width / width, 0, 0, canvas.height / height,
         -left * canvas.width / width, -top * canvas.height / height);
       if (kind === "chai" && !drawSteam) drawSteam = makeSteam(image);
+      if (kind === "prism" && !drawPrism) drawPrism = makePrism(image);
       ready = true;
       reconcile();
     }
@@ -156,7 +203,7 @@ export function AmbientPhoto({ kind }: { kind: AmbientKind }) {
       frame = 0;
       if (!allowed()) return;
       const elapsed = now - last;
-      if (elapsed >= 1000 / 20) {
+      if (elapsed >= 1000 / 24) {
         t += Math.min(elapsed, 100) / 1000;
         last = now;
         render();
