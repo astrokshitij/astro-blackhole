@@ -39,6 +39,8 @@ redirect to `/` (see `next.config.ts`).
   `app/film.css` for styles, `public/film/` for photos and fonts). One WebGL canvas, eight scenes
   joined by one line of light. All styles are scoped to `.film`; the shared header and footer are
   hidden on this page only. The question box opens an email to `SITE.email`; nothing is stored.
+  The last scene is a rendered Blender shot (`public/film/chai`, 96 frames; `chai-s`, 48 for phones) that
+  plays once on arrival, then live steam takes over; source in `scripts/render/chai_horizon.py`.
   College examples sit in `EX` in the engine and were checked against 2026 admissions.
   The previous home (`<Cinema page="Home" />`) is still in the repo: swap it back in `app/page.tsx`.
 - `components/ui/prism-hero.tsx` — the earlier WebGL prism hero (`components/site/hero-visual.tsx`
