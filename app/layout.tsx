@@ -29,10 +29,10 @@ const TITLE =
   "Astro Kshitij | Physicist, Science Communicator and AI Product Builder";
 
 const DESCRIPTION =
-  "Kshitij Pandey: physicist, TEDx speaker and science communicator, also building AI products as a product manager.";
+  "Kshitij Pandey is a physicist, TEDx speaker and science communicator who explains the universe in Hindi.";
 
 const SOCIAL_DESCRIPTION =
-  "Kshitij Pandey: physicist, TEDx speaker and science communicator, also building AI products as a product manager.";
+  "Kshitij Pandey is a physicist, TEDx speaker and science communicator who explains the universe in Hindi.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),

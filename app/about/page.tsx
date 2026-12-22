@@ -331,8 +331,8 @@ export default function AboutPage() {
                   where my interests could take me.
                 </p>
                 <p className="mt-5 text-base leading-[1.8] text-white/80 sm:text-[17px]">
-                  Today I run lifecycle growth at BookMyForex and build AI
-                  products, like BookMyForex Assist and Next Orbit.
+                  Today I run lifecycle growth at BookMyForex by MakeMyTrip and
+                  build AI products, like BookMyForex Assist and Next Orbit.
                 </p>
                 <p className="mt-5 text-base leading-[1.8] text-white/80 sm:text-[17px]">
                   On paper, Physics &rarr; astrophysics research &rarr; science

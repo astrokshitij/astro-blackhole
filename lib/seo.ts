@@ -11,7 +11,7 @@ import { SITE } from "./content";
 
 /** Stable path, so it can be referenced from every route and from JSON-LD. */
 export const OG_IMAGE = {
-  url: "/og.png",
+  url: "/og.jpg",
   width: 1200,
   height: 630,
   alt: SITE.name,

@@ -1,4 +1,6 @@
-import { Cinema } from "@/components/site/cinema";
+import "./film.css";
+import { Film } from "@/components/film/film";
+
 export default function Home() {
-  return <Cinema page="Home" />;
+  return <Film />;
 }

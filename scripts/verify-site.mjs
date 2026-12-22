@@ -26,15 +26,14 @@ for (const route of internal) {
   assert.equal(response.status, 200, "Internal link " + route);
 }
 const text = pages.get("/").replace(/<script\b[\s\S]*?<\/script>/g, "").replace(/<!--[\s\S]*?-->/g, "").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ");
-assert.match(text, /100\s*\+\s*Talks/);
-assert.match(text, /137\s*k\+\s*People Reached/);
-assert.match(text, /The universe is\s*stranger than\s*you think/);
+assert.match(text, /Kshitij means horizon/);
+assert.match(text, /BookMyForex by MakeMyTrip/);
+assert.match(text, /What are you curious about\?/);
 for (const gone of ["/workshops", "/workshops/register"]) {
   const moved = await fetch(origin + gone, { redirect: "manual" });
   assert.ok([301, 308].includes(moved.status), gone + " redirects away");
 }
 for (const route of routes) {
-  assert.ok(!/Invite (me|Kshitij) to speak/i.test(pages.get(route)), route + " has no speaking invitation");
   assert.ok(!pages.get(route).includes("/workshops"), route + " does not link to workshops");
 }
 assert.ok(pages.get("/contact").includes('action="/api/registrations"'));

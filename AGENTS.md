@@ -8,8 +8,7 @@ that a change took effect.
 ## Stack
 
 Next.js 16 (App Router) + React 19 + TypeScript + Tailwind v4, deployed from
-GitHub to Vercel on push to `main`. The home hero is a WebGL prism: white light
-refracted into a spectrum.
+GitHub to Vercel on push to `main`. The home page is a WebGL scroll film.
 
 Palette ("Prism Light", one accent only): obsidian `#08090c` base, soft pearl
 `#f2efe8` text, beam gold `#f0b545` accent (hover `#f8cd78`; `#8a5a00` on the
@@ -35,13 +34,13 @@ redirect to `/` (see `next.config.ts`).
   source of vertical rhythm), `SectionHeading`, `Eyebrow`, `NextPage`. Use these
   rather than writing new inline spacing or button styles.
 - `components/site/site-header.tsx` — nav, with the mobile panel.
-- **Home page = the Observatory light journey** (`components/site/light-journey-stage.tsx`,
-  `components/site/journey-canvas.tsx`, copy in `LIGHT_JOURNEY` & `EDITORIAL.explorations`).
-  Left column tells the 6-station optical story alongside darkroom-graded photos and an inline
-  Selected Work (`#work`) showcase; desktop (`>= 1024px`) mounts a sticky pre-rendered Blender
-  Cycles canvas (`public/frames/journey/`) locked deterministically to chapter milestones, while
-  mobile renders crisp inline station stills with zero background frame downloads. Rebuilt via
-  `scripts/render/scene_continuous.py`. Copy house style: no full stops in headlines or lines.
+- **Home page = the film** (`components/film/film.tsx` for every word and link,
+  `lib/film/engine.js` for scroll, light and sound, `lib/film/shaders.js` for the GPU programs,
+  `app/film.css` for styles, `public/film/` for photos and fonts). One WebGL canvas, eight scenes
+  joined by one line of light. All styles are scoped to `.film`; the shared header and footer are
+  hidden on this page only. The question box opens an email to `SITE.email`; nothing is stored.
+  College examples sit in `EX` in the engine and were checked against 2026 admissions.
+  The previous home (`<Cinema page="Home" />`) is still in the repo: swap it back in `app/page.tsx`.
 - `components/ui/prism-hero.tsx` — the earlier WebGL prism hero (`components/site/hero-visual.tsx`
   and `components/ui/black-hole-hero-section.tsx` kept in repo for swappability).
 - `app/editorial.css` — editorial layouts, palette and responsive rules.
@@ -83,7 +82,7 @@ redirect to `/` (see `next.config.ts`).
   silently loses `og:site_name`, `og:locale`, `og:type` and `og:image`. Always
   spread `socialMeta()`.
 - **File-convention images (`app/opengraph-image.png`) get hashed URLs**, so
-  they cannot be referenced literally. The OG card lives at `public/og.png`.
+  they cannot be referenced literally. The OG card lives at `public/og.jpg`.
 - **Tailwind v4 emits `oklab()` colours.** A contrast checker that regex-matches
   numbers out of `getComputedStyle().color` returns nonsense. Paint the colour
   to a 1x1 canvas and read the pixel back.
