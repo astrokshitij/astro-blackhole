@@ -33,7 +33,6 @@ export function Film() {
 
       <section className="act c first" data-b="">
         <h1>Kshitij means horizon. <em>Welcome to mine.</em></h1>
-        <p>Physicist. I explain the universe in Hindi.</p>
         <div className="links">
           <button className="t k" id="begin" type="button">Begin with sound</button>
           <span className="hint">or just scroll</span>
