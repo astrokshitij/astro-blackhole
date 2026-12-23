@@ -10,11 +10,11 @@ import { SOCIALS, PAGE_COPY } from "@/lib/content";
 export const metadata: Metadata = {
   title: "Writing",
   description:
-    "My Abstract Thoughts: physics, the universe, strange questions and rabbit holes that need more room than a short video.",
+    "Notes and investigations by Kshitij Pandey: physics, the universe, strange questions and rabbit holes that need more room than a short video.",
   alternates: { canonical: "/blog", types: FEED_ALTERNATE },
   ...socialMeta({
     path: "/blog",
-    title: "My Abstract Thoughts",
+    title: "Notes & investigations",
     description:
       "Physics, the universe, strange questions and rabbit holes that need more room than a short video.",
   }),

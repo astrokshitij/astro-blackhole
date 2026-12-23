@@ -43,13 +43,6 @@ const profilePageJsonLd = {
 // RevealPhotos underneath each section.
 const STORY_PHOTOS: StoryPhoto[] = [
   {
-    id: "obsession",
-    src: "/images/story/9th-class-exhibition.jpg",
-    alt: "Kshitij at his Class 9 time-travel science exhibition",
-    caption: "Class 9. The time-travel exhibition.",
-    aspect: "4/3",
-  },
-  {
     id: "finding-my-way",
     src: "/images/story/talk-during-bsc.jpg",
     alt: "Kshitij giving a guest lecture during his BSc",
@@ -70,13 +63,6 @@ const STORY_PHOTOS: StoryPhoto[] = [
     caption: "M.Sc. Physics. Charusat, 2023.",
     aspect: "3/4",
     position: "center 20%",
-  },
-  {
-    id: "research-labs",
-    src: "/images/story/msc-poster.jpg",
-    alt: "Kshitij in front of his research poster on high-energy collisions near naked singularities",
-    caption: "The research poster.",
-    aspect: "4/3",
   },
   {
     id: "research-teaching",
@@ -158,7 +144,7 @@ export default function AboutPage() {
             </div>
 
             <div className="story-chapters mt-14 space-y-14">
-              <section data-story-section="obsession">
+              <section>
                 <h2 className="font-display text-2xl font-black leading-snug text-white sm:text-3xl">
                   It started with a weird obsession with science.
                 </h2>
@@ -182,7 +168,6 @@ export default function AboutPage() {
                   how much I enjoyed taking an idea that fascinated me and
                   trying to make someone else see why it was fascinating too.
                 </p>
-                <MobilePhoto id="obsession" aspect="aspect-[4/3]" />
               </section>
 
               <section data-story-section="finding-my-way">
@@ -270,7 +255,7 @@ export default function AboutPage() {
                   <MobilePhoto id="research-degree" aspect="aspect-[3/4]" />
                 </div>
 
-                <div data-story-section="research-labs" className="!mt-8">
+                <div className="!mt-8">
                   <p className="text-base leading-[1.8] text-white/80 sm:text-[17px]">
                     My master&apos;s changed the scale of the questions I was
                     working on. I got the opportunity to work with{" "}
@@ -293,10 +278,19 @@ export default function AboutPage() {
                       rel="noopener noreferrer"
                     >
                       paper I co-authored
+                    </a>{" "}
+                    (
+                    <a
+                      href="https://arxiv.org/abs/2303.16590"
+                      className="text-white underline underline-offset-4 decoration-white/40 transition-colors hover:decoration-white"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      free version
                     </a>
+                    )
                     .
                   </p>
-                  <MobilePhoto id="research-labs" aspect="aspect-[4/3]" />
                 </div>
 
                 <div data-story-section="research-teaching" className="!mt-8">
@@ -404,7 +398,7 @@ export default function AboutPage() {
 
           {/* Sticky photo panel, desktop only. Mobile shows inline photos. */}
           <aside className="hidden lg:sticky lg:top-24 lg:block lg:self-start">
-            <StoryPhotoPanel photos={STORY_PHOTOS} initialId="obsession" />
+            <StoryPhotoPanel photos={STORY_PHOTOS} />
           </aside>
         </div>
 

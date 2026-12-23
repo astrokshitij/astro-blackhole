@@ -5,13 +5,27 @@ import { buttonStyles } from "./ui";
 
 export function EnquiryForm() {
   const [status, setStatus] = useState<
-    "idle" | "sending" | "sent" | "error"
+    "idle" | "sending" | "sent" | "error" | "drafted"
   >("idle");
   async function submit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const form = event.currentTarget;
     const data = new FormData(form);
     if (data.get("botcheck")) return;
+    if (!CONTACT.formSaves) {
+      const field = (name: string) => String(data.get(name) ?? "").trim();
+      const organisation = field("organisation");
+      const body = [
+        field("message"),
+        "",
+        field("name"),
+        organisation,
+        field("email"),
+      ].filter((line, i) => i < 2 || line);
+      window.location.href = `mailto:${SITE.email}?subject=${encodeURIComponent(field("type"))}&body=${encodeURIComponent(body.join("\r\n"))}`;
+      setStatus("drafted");
+      return;
+    }
     setStatus("sending");
     data.append("source", window.location.pathname);
     try {
@@ -80,9 +94,10 @@ export function EnquiryForm() {
         </label>
       </div>
       <p className="form-note">
-        Your details are stored securely so Kshitij can respond and follow up
-        about this enquiry. Please include only the information needed to discuss
-        it.
+        {CONTACT.formSaves
+          ? "Your details are stored so Kshitij can respond and follow up about this enquiry. Please include only the information needed to discuss it."
+          : CONTACT.draftNote}{" "}
+        <a href="/privacy">Privacy</a>
       </p>
       <button
         type="submit"
@@ -91,7 +106,9 @@ export function EnquiryForm() {
       >
         {status === "sending"
           ? "Sending…"
-          : "Send enquiry"}{" "}
+          : CONTACT.formSaves
+            ? "Send enquiry"
+            : "Write the email"}{" "}
         <span aria-hidden="true">↗</span>
       </button>
       <noscript>
@@ -100,6 +117,12 @@ export function EnquiryForm() {
           your enquiry and, if relevant, your organisation.
         </p>
       </noscript>
+      {status === "drafted" && (
+        <p className="form-note" role="status">
+          Your email should be open now, ready to send. If nothing opened,
+          write to {SITE.email}. Your words are still here to copy.
+        </p>
+      )}
       {status === "sent" && (
         <p className="form-note" role="status">
           Thank you. Your enquiry has been sent. I’ll reply by email.

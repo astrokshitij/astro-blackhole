@@ -55,7 +55,6 @@ export const SOCIALS = [
  */
 export const STATS = [
   { to: 100, suffix: "+", label: "Talks" },
-  { to: 137, suffix: "k+", label: "People Reached" },
 ];
 
 // Blog posts are NOT here. Each post is its own markdown file in
@@ -167,7 +166,10 @@ export const CONTACT = {
   emailNote:
     "Email is the best way to reach me. I usually reply within a couple of days.",
   draftNote:
-    "This prepares an email in your mail app. You can review it before sending; nothing is submitted here.",
+    "This prepares an email in your mail app. You can review it before sending; nothing is stored on this website.",
+  // Turn this on only after DATABASE_URL is set in Vercel. Until then the form
+  // opens an email, because saving would fail for every visitor.
+  formSaves: false,
 };
 
 export const PAGE_COPY = {

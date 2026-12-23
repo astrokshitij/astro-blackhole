@@ -72,6 +72,9 @@ export default function Work() {
                 <h2>{entry.title}</h2>
                 <p>{entry.description}</p>
                 <a href={entry.href}>{entry.cta} ↗</a>
+                {entry === paper && (
+                  <a href="https://arxiv.org/abs/2303.16590">Free version ↗</a>
+                )}
               </div>
             </article>
           ))}

@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Lato } from "next/font/google";
+import localFont from "next/font/local";
 import { GeistMono } from "geist/font/mono";
 import "./globals.css";
 import "./editorial.css";
@@ -13,16 +13,17 @@ import { siteUrl } from "@/lib/site-url";
 import { FEED_ALTERNATE, socialMeta } from "@/lib/seo";
 
 /**
- * Primary MakeMyTrip-inspired typographic voice: Lato across display,
- * headings, UI navigation, and body copy with crisp 400 / 700 / 900 hierarchy.
+ * Hind, the same body face as the home page film, self-hosted from /fonts.
+ * The variable keeps its old name because every stylesheet already reads it.
  */
-const lato = Lato({
-  subsets: ["latin"],
-  weight: ["400", "700", "900"],
-  style: ["normal", "italic"],
+const hind = localFont({
+  src: [
+    { path: "../fonts/hind-latin-400-normal.woff2", weight: "400" },
+    { path: "../fonts/hind-latin-600-normal.woff2", weight: "600" },
+    { path: "../fonts/hind-latin-700-normal.woff2", weight: "700 900" },
+  ],
   display: "swap",
   variable: "--font-lato",
-  preload: true,
 });
 
 const TITLE =
@@ -157,7 +158,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`dark ${lato.variable} ${GeistMono.variable} h-full scroll-smooth antialiased`}
+      className={`dark ${hind.variable} ${GeistMono.variable} h-full scroll-smooth antialiased`}
       suppressHydrationWarning
     >
       <body className="min-h-full bg-background text-foreground">

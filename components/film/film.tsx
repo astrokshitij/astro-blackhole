@@ -4,6 +4,7 @@ import { SITE } from "@/lib/content";
 import { FilmStage } from "./film-stage";
 
 const PAPER = "https://www.sciencedirect.com/science/article/abs/pii/S2212686425002948";
+const PAPER_FREE = "https://arxiv.org/abs/2303.16590";
 const YOUTUBE = "https://www.youtube.com/@astrokshitij";
 const INSTAGRAM = "https://www.instagram.com/astro.kshitij/";
 const NEXT_ORBIT = "https://orbit.astrokshitij.com/";
@@ -19,10 +20,12 @@ export function Film() {
         <style>{`.film .act{position:static!important;opacity:1!important;visibility:visible!important;margin:12vh 7vw!important}.film #track,.film .film-head button{display:none}.film .film-head .later{display:inline-flex!important}`}</style>
       </noscript>
       <div className="film-head">
-        <a href="#top" aria-label={SITE.person}>Kshitij<span>&nbsp;Pandey</span></a>
+        <a href="#top" aria-label={SITE.name}><span>Astro&nbsp;</span>Kshitij</a>
         <div>
+          <Link className="later wide" href="/work" prefetch={false}>Work</Link>
+          <Link className="later" href="/about" prefetch={false}>About</Link>
           <Link className="later" href="/blog" prefetch={false}>Writing</Link>
-          <Link className="later" href="/about" prefetch={false}>About me</Link>
+          <Link className="later wide" href="/contact" prefetch={false}>Contact</Link>
           <button id="snd" type="button" aria-pressed="false">Sound</button>
           <button id="open" type="button">In short</button>
         </div>
@@ -115,7 +118,7 @@ export function Film() {
         <h2 id="sh">Kshitij, in short</h2>
         <dl>
           <dt>Physics</dt>
-          <dd>MSc, astrophysics and cosmology. Co-author of <a href={PAPER} {...out}>a paper on naked singularities</a></dd>
+          <dd>MSc, astrophysics and cosmology. Co-author of <a href={PAPER} {...out}>a paper on naked singularities</a> (<a href={PAPER_FREE} {...out}>free version</a>)</dd>
           <dt>On stage</dt>
           <dd>TEDx speaker. Science Communicator Award</dd>
           <dt>On screen</dt>
@@ -126,7 +129,7 @@ export function Film() {
           <dd>Content and CLM Manager, BookMyForex by MakeMyTrip</dd>
           <dt>More</dt>
           <dd className="film-nav">
-            <Link href="/work" prefetch={false}>Work</Link> <Link href="/about" prefetch={false}>About</Link> <Link href="/blog" prefetch={false}>Writing</Link> <Link href="/contact" prefetch={false}>Contact</Link>
+            <Link href="/work" prefetch={false}>Work</Link> <Link href="/about" prefetch={false}>About</Link> <Link href="/blog" prefetch={false}>Writing</Link> <Link href="/contact" prefetch={false}>Contact</Link> <Link href="/privacy" prefetch={false}>Privacy</Link>
           </dd>
           <dt>Write to me</dt>
           <dd><a href={`mailto:${SITE.email}`}>{SITE.email}</a></dd>

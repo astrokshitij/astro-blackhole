@@ -18,7 +18,7 @@ appear in exactly three deliberate places: the hero prism, the 1px hairline
 (`.credibility::before`, `footer::before`), and the home-only scroll fan
 (`spectrum-scroll.tsx`). Do not add rainbow colour anywhere else.
 
-Routes: `/`, `/about`, `/blog`, `/blog/[slug]`, `/contact`, plus 404, sitemap, robots. Old `/workshops*` URLs
+Routes: `/`, `/about`, `/blog`, `/blog/[slug]`, `/contact`, `/privacy`, plus 404, sitemap, robots. Old `/workshops*` URLs
 redirect to `/` (see `next.config.ts`).
 
 ## Where things are
@@ -48,13 +48,17 @@ redirect to `/` (see `next.config.ts`).
 - `app/editorial.css` — editorial layouts, palette and responsive rules.
 - `components/site/enquiry-form.tsx` — Contact enquiry form.
 - `content/blog/*.md` — one file per post.
-- **Typography & layout hierarchy**: Lato (`400` / `700` / `900` via `next/font/google` in
+- **Slow or missing graphics**: the engine shows still pictures (`FALL` in `lib/film/engine.js`, class
+  `.flat`) when WebGL is missing, late, lost, or runs under about four frames a second.
+- **Contact form** opens an email. Set `CONTACT.formSaves` to true in `lib/content.ts` only after
+  `DATABASE_URL` exists in Vercel, and update `/privacy` at the same time.
+- **Typography & layout hierarchy**: Hind (self-hosted in `fonts/`, still exposed as `--font-lato` in
   `app/layout.tsx`) across display headings (`900`), UI/card subheads (`700`), compact `64px` sticky
   underline header with gradient pill CTA, elevated `10px`-radius cards, and body copy (`400`).
 
 ## Conventions
 
-- Unified typography is Lato (`--font-lato` for `font-display` and `font-sans`); `GeistMono` is reserved
+- Unified typography is Hind (`--font-lato` for `font-display` and `font-sans`); `GeistMono` is reserved
   for code blocks only. Headings use bold `700`/`900` hierarchy and sentence case with tight tracking.
 - **No text below 14px in active UI** (all labels, eyebrows, buttons, and body copy stay readable).
 - Mono UI labels ("IN SHORT", "PREVIOUSLY") are `<p>`, never headings. Heading

@@ -8,6 +8,7 @@ const SITEMAP = [
   { label: "About", href: "/about" },
   { label: "Writing", href: "/blog" },
   { label: "Contact", href: "/contact" },
+  { label: "Privacy", href: "/privacy" },
 ];
 
 export function SiteFooter() {
