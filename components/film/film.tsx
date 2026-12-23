@@ -4,9 +4,7 @@ import { SITE } from "@/lib/content";
 import { FilmStage } from "./film-stage";
 
 const PAPER = "https://www.sciencedirect.com/science/article/abs/pii/S2212686425002948";
-const PAPER_FREE = "https://arxiv.org/abs/2303.16590";
 const YOUTUBE = "https://www.youtube.com/@astrokshitij";
-const INSTAGRAM = "https://www.instagram.com/astro.kshitij/";
 const NEXT_ORBIT = "https://orbit.astrokshitij.com/";
 const out = { target: "_blank", rel: "noopener" } as const;
 
@@ -17,19 +15,15 @@ export function Film() {
   return (
     <FilmStage email={SITE.email}>
       <noscript>
-        <style>{`.film .act{position:static!important;opacity:1!important;visibility:visible!important;margin:12vh 7vw!important}.film #track,.film .film-head button{display:none}.film .film-head .later{display:inline-flex!important}`}</style>
+        <style>{`.film .act{position:static!important;opacity:1!important;visibility:visible!important;margin:12vh 7vw!important}.film #track,.film .film-head button{display:none!important}`}</style>
       </noscript>
-      <div className="film-head">
-        <a href="#top" aria-label={SITE.name}><span>Astro&nbsp;</span>Kshitij</a>
-        <div>
-          <Link className="later wide" href="/work" prefetch={false}>Work</Link>
-          <Link className="later" href="/about" prefetch={false}>About</Link>
-          <Link className="later" href="/blog" prefetch={false}>Writing</Link>
-          <Link className="later wide" href="/contact" prefetch={false}>Contact</Link>
-          <button id="snd" type="button" aria-pressed="false">Sound</button>
-          <button id="open" type="button">In short</button>
-        </div>
-      </div>
+      <nav className="film-head" aria-label="Main">
+        <Link href="/blog" prefetch={false}>Writing</Link>
+        <Link href="/about" prefetch={false}>About me</Link>
+        <Link href="/work" prefetch={false}>My work</Link>
+        {/* Shown once a visitor has started the sound, so they can always mute it. */}
+        <button id="snd" type="button" aria-pressed="false">Sound</button>
+      </nav>
       <div id="track" />
       <div id="bar" />
       <div className="moon" aria-hidden="true" />
@@ -109,32 +103,11 @@ export function Film() {
         <div className="links">
           <Link href="/contact" prefetch={false}>Say hello</Link>
           <Link href="/blog" prefetch={false}>Read my notes</Link>
+          <Link href="/privacy" prefetch={false}>Privacy</Link>
         </div>
         <p className="hint" id="note" aria-live="polite">Your question opens as an email to me.</p>
       </section>
 
-      <dialog id="short" aria-labelledby="sh">
-        <form method="dialog"><button className="t" type="submit">Close</button></form>
-        <h2 id="sh">Kshitij, in short</h2>
-        <dl>
-          <dt>Physics</dt>
-          <dd>MSc, astrophysics and cosmology. Co-author of <a href={PAPER} {...out}>a paper on naked singularities</a> (<a href={PAPER_FREE} {...out}>free version</a>)</dd>
-          <dt>On stage</dt>
-          <dd>TEDx speaker. Science Communicator Award</dd>
-          <dt>On screen</dt>
-          <dd>{SITE.name} on <a href={YOUTUBE} {...out}>YouTube</a> and <a href={INSTAGRAM} {...out}>Instagram</a></dd>
-          <dt>Building</dt>
-          <dd><a href={NEXT_ORBIT} {...out}>Next Orbit</a> and Axion</dd>
-          <dt>Day job</dt>
-          <dd>Content and CLM Manager, BookMyForex by MakeMyTrip</dd>
-          <dt>More</dt>
-          <dd className="film-nav">
-            <Link href="/work" prefetch={false}>Work</Link> <Link href="/about" prefetch={false}>About</Link> <Link href="/blog" prefetch={false}>Writing</Link> <Link href="/contact" prefetch={false}>Contact</Link> <Link href="/privacy" prefetch={false}>Privacy</Link>
-          </dd>
-          <dt>Write to me</dt>
-          <dd><a href={`mailto:${SITE.email}`}>{SITE.email}</a></dd>
-        </dl>
-      </dialog>
     </FilmStage>
   );
 }

@@ -19,16 +19,11 @@ a.k,.t.k{border-color:rgba(239,189,120,.6)}
 a:hover,.t:hover,.t[aria-pressed=true]{color:#fff1df;border-color:#fff1df}
 :focus-visible{outline:1px solid var(--amber);outline-offset:6px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-.film-head{position:fixed;z-index:4;inset:0 0 auto;display:flex;justify-content:space-between;align-items:center;padding:18px clamp(20px,7vw,112px)}
+.film-head{position:fixed;z-index:4;inset:0 0 auto;display:flex;justify-content:flex-end;align-items:center;gap:28px;padding:18px clamp(20px,7vw,112px)}
 .film-head a,.film-head button{border:0;font:inherit;color:var(--ink);font-size:16px;min-height:44px;display:inline-flex;align-items:center;padding:0;background:none;cursor:pointer}
 .film-head a:hover,.film-head button:hover{color:var(--amber)}.film-head a,.film-head button{text-shadow:0 0 14px rgba(0,0,0,.75)}
-.film-head div{display:flex;gap:28px}
-  /* Writing and About arrive once the visitor leaves the title card. */
-  .film-head .later{display:none;white-space:nowrap}.film-head button{white-space:nowrap}
-  &.on .film-head .later{display:inline-flex;animation:film-later .7s both ease-out}
-  @media(max-width:760px){&.on .film-head .wide{display:none}}
-  @media(max-width:520px){.film-head div{gap:17px}&.on .film-head>a span{display:none}}
-  @media(max-width:375px){.film-head{padding-inline:16px}.film-head div{gap:12px}.film-head a,.film-head button{font-size:15px}}
+  .film-head #snd{display:none}&.heard .film-head #snd{display:inline-flex}
+  @media(max-width:520px){.film-head{gap:20px;padding-inline:20px}}
 #track{height:1420vh}
 #bar{position:fixed;z-index:4;left:0;bottom:0;height:1px;width:100%;background:var(--amber);transform-origin:0 50%;transform:scaleX(0);opacity:.7}
 .moon{position:fixed;z-index:2;left:0;top:0;font-size:15px;line-height:1.25;color:#ffe9c9;pointer-events:none;opacity:0;white-space:nowrap;text-shadow:0 0 6px #050403,0 0 12px #050403}.moon small{display:block;color:#b9a88f;font-size:14px}
@@ -48,18 +43,10 @@ a:hover,.t:hover,.t[aria-pressed=true]{color:#fff1df;border-color:#fff1df}
 #q::placeholder{color:#9d8d78}#q:focus{outline:0;border-color:var(--amber)}
 .steam{position:fixed;z-index:3;pointer-events:none;font:italic clamp(20px,2vw,30px)/1.15 FilmBook,Georgia,serif;color:#ffe9c9;width:260px;margin-left:-130px;text-align:center;animation:film-rise 9s ease-out forwards}
 @media(max-width:760px){.act.first em{display:block}.act,.act.c,.act.r,.act.low{top:auto;bottom:6vh;left:20px;right:20px;width:auto;text-align:left}.act.c .links{justify-content:flex-start}.act.c p{margin-inline:0}.act.c h2{font-size:clamp(34px,10vw,48px)}.act h1,.act h2{font-size:clamp(36px,11vw,50px)}.act p{font-size:17px;margin-bottom:14px}}
-dialog{margin:0 0 0 auto;height:100dvh;max-height:none;width:min(480px,100vw);max-width:none;border:0;border-left:1px solid rgba(239,189,120,.18);background:#0a0705;color:var(--ink);padding:26px clamp(22px,4vw,44px)}
-dialog::backdrop{background:rgba(0,0,0,.62)}
-dialog h2{font:400 40px/1 FilmBook,Georgia,serif;margin:18px 0 24px}
-dialog dl{margin:0}dialog dt{color:#b9a88f;font-size:15px;margin-top:18px}dialog dd{margin:2px 0 0}
-dialog form{text-align:right}
 h1,h2{color:var(--ink)}
 em{font-style:italic}
 .still{position:fixed;inset:0;background:#050403 center/cover no-repeat;opacity:.8;transition:background-image .5s;pointer-events:none}.still.full{opacity:1}
 &.flat :is(#naked,#nk,#steer,#talk,.moon){display:none}
 /* The Ladakh road is bright behind the words. */
 #ladakh::before{content:"";position:absolute;z-index:-1;inset:-14vh -16vw -12vh;background:radial-gradient(closest-side,rgba(5,4,3,.74),rgba(5,4,3,.5) 55%,transparent);pointer-events:none}
-.film-nav{display:flex;flex-wrap:wrap;gap:8px 24px}
 }
-@keyframes film-later{from{opacity:0;transform:translateY(-6px)}}
-@media(prefers-reduced-motion:reduce){.film .film-head .later{animation:none!important}}
