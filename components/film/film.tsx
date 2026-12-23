@@ -6,7 +6,7 @@ import { FilmStage } from "./film-stage";
 const PAPER = "https://www.sciencedirect.com/science/article/abs/pii/S2212686425002948";
 const YOUTUBE = "https://www.youtube.com/@astrokshitij";
 const INSTAGRAM = "https://www.instagram.com/astro.kshitij/";
-const NEXT_ORBIT = "https://next-orbit-omega.vercel.app/";
+const NEXT_ORBIT = "https://orbit.astrokshitij.com/";
 const out = { target: "_blank", rel: "noopener" } as const;
 
 /** The home page. Words live here; pictures, light and sound live in lib/film/engine.js. */

@@ -558,7 +558,7 @@ export const lightChapters = {
 export const selectedWork = {
   intro:"A question can turn into a minute of video, a year of research or a tool I wish I’d had as a student.",
   projects:[
-    {name:"Next Orbit",label:"Physics education",body:"Where can I study physics in India? I built a guide for comparing degrees, tracking admissions deadlines and finding talks.",url:"https://next-orbit-omega.vercel.app/",cta:"Explore Next Orbit"},
+    {name:"Next Orbit",label:"Physics education",body:"Where can I study physics in India? I built a guide for comparing degrees, tracking admissions deadlines and finding talks.",url:"https://orbit.astrokshitij.com/",cta:"Explore Next Orbit"},
     {name:"Axion",label:"Personal AI",body:"A voice note might hold a good idea and a promise to follow up. I’m experimenting with a WhatsApp assistant that can remember one and schedule the other.",url:"/contact",cta:"Ask me about Axion"}
   ]
 };
