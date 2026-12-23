@@ -16,11 +16,13 @@ export function Film() {
   return (
     <FilmStage email={SITE.email}>
       <noscript>
-        <style>{`.film .act{position:static!important;opacity:1!important;visibility:visible!important;margin:12vh 7vw!important}.film #track,.film .film-head button{display:none}`}</style>
+        <style>{`.film .act{position:static!important;opacity:1!important;visibility:visible!important;margin:12vh 7vw!important}.film #track,.film .film-head button{display:none}.film .film-head .later{display:inline-flex!important}`}</style>
       </noscript>
       <div className="film-head">
-        <a href="#top">{SITE.person}</a>
+        <a href="#top" aria-label={SITE.person}>Kshitij<span>&nbsp;Pandey</span></a>
         <div>
+          <Link className="later" href="/blog" prefetch={false}>Writing</Link>
+          <Link className="later" href="/about" prefetch={false}>About me</Link>
           <button id="snd" type="button" aria-pressed="false">Sound</button>
           <button id="open" type="button">In short</button>
         </div>

@@ -23,6 +23,11 @@ a:hover,.t:hover,.t[aria-pressed=true]{color:#fff1df;border-color:#fff1df}
 .film-head a,.film-head button{border:0;font:inherit;color:var(--ink);font-size:16px;min-height:44px;display:inline-flex;align-items:center;padding:0;background:none;cursor:pointer}
 .film-head a:hover,.film-head button:hover{color:var(--amber)}.film-head a,.film-head button{text-shadow:0 0 14px rgba(0,0,0,.75)}
 .film-head div{display:flex;gap:28px}
+  /* Writing and About arrive once the visitor leaves the title card. */
+  .film-head .later{display:none;white-space:nowrap}.film-head button{white-space:nowrap}
+  &.on .film-head .later{display:inline-flex;animation:film-later .7s both ease-out}
+  @media(max-width:520px){.film-head div{gap:17px}&.on .film-head>a span{display:none}}
+  @media(max-width:375px){.film-head{padding-inline:16px}.film-head div{gap:12px}.film-head a,.film-head button{font-size:15px}}
 #track{height:1420vh}
 #bar{position:fixed;z-index:4;left:0;bottom:0;height:1px;width:100%;background:var(--amber);transform-origin:0 50%;transform:scaleX(0);opacity:.7}
 .moon{position:fixed;z-index:2;left:0;top:0;font-size:15px;line-height:1.25;color:#ffe9c9;pointer-events:none;opacity:0;white-space:nowrap;text-shadow:0 0 6px #050403,0 0 12px #050403}.moon small{display:block;color:#b9a88f;font-size:14px}
@@ -53,3 +58,5 @@ em{font-style:italic}
 .still{position:fixed;inset:0;background:#050403 center/cover no-repeat;opacity:.55}
 .film-nav{display:flex;flex-wrap:wrap;gap:8px 24px}
 }
+@keyframes film-later{from{opacity:0;transform:translateY(-6px)}}
+@media(prefers-reduced-motion:reduce){.film .film-head .later{animation:none!important}}
